@@ -46,7 +46,7 @@ nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;w
   display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 18px;border-radius:999px;
   background:rgba(10,10,12,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em}
-.brand img{height:34px;width:auto;mix-blend-mode:screen}
+.brand img{height:20px;width:auto;display:block}
 .navlinks{display:flex;gap:4px}
 .navlinks a{padding:8px 14px;border-radius:999px;color:var(--mut);font-size:.92rem;transition:.2s}
 .navlinks a:hover{color:var(--fg);background:var(--line)}
@@ -97,7 +97,7 @@ nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;w
 
 /* portafolio */
 .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
-.work{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);overflow:hidden;transition:border-color .3s,transform .3s}
+.work{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);overflow:hidden;transition:border-color .3s,transform .3s;display:flex;flex-direction:column}
 .work:hover{border-color:var(--line2);transform:translateY(-4px)}
 .work .shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
 .work .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -105,7 +105,9 @@ nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;w
 .work .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(5,5,5,.75);backdrop-filter:blur(8px);font-family:var(--mono);font-size:.72rem;color:var(--mut)}
 .work .bar i{width:8px;height:8px;border-radius:50%;background:#333}
 .work .bar em{margin-left:8px;font-style:normal}
-.work .info{padding:22px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.work .info{padding:24px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex:1}
+.work .info>div{display:flex;flex-direction:column;height:100%}
+.work .info .tags{margin-top:auto;padding-top:16px}
 .work h3{font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
 .work p{color:var(--mut);font-size:.93rem;margin-top:4px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
@@ -264,6 +266,19 @@ nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;w
 .plan li{display:flex;gap:10px;font-size:.93rem;color:#d4d4d8}
 .plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:rgba(200,255,61,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8ff3d' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
 .plan .btn{justify-content:center}
+.hero h1,h2.title,.contact h2{margin-left:-.05em}
+@media (max-width:560px){
+  .hero .cta .btn{flex:1 1 100%;justify-content:center}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .stats b{font-size:1.6rem}
+  .stats span{font-size:.72rem;display:block}
+  .addon .pr{text-align:left;width:100%;display:flex;align-items:baseline;gap:8px}
+  .addon .pr span{display:inline}
+  body .steps{grid-template-columns:1fr;gap:0}
+  body .step{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:36px 1fr;column-gap:8px}
+  body .step .n{grid-row:span 2;padding-top:5px}
+  body .step h4{margin:0 0 4px}
+}
 .plans-foot{margin-top:28px;color:var(--mut);font-size:.9rem;display:flex;gap:10px 28px;flex-wrap:wrap}
 .plans-foot span::before{content:"→ ";color:var(--acc)}
 @media (max-width:960px){.plans{grid-template-columns:1fr;max-width:520px}}
@@ -284,7 +299,11 @@ nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;w
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr;gap:20px}}
 
 /* faq */
-.faq{margin-top:40px;max-width:820px}
+.faq-wrap{display:grid;grid-template-columns:1fr 1.8fr;gap:48px;margin-top:96px;align-items:start}
+.faq-wrap h3{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1;letter-spacing:-.03em;font-weight:600;position:sticky;top:110px}
+.faq-wrap h3 small{display:block;margin-top:12px;font-size:.95rem;font-weight:400;letter-spacing:0;color:var(--mut)}
+.faq details:first-child{padding-top:0}
+@media (max-width:860px){.faq-wrap{grid-template-columns:1fr;gap:24px;margin-top:72px}.faq-wrap h3{position:static}}
 details{border-bottom:1px solid var(--line);padding:20px 0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:1.08rem;font-weight:500}
 summary::after{content:"+";font-family:var(--mono);color:var(--acc);font-size:1.3rem;transition:.3s}
@@ -304,7 +323,7 @@ details p{color:var(--mut);margin-top:12px;max-width:680px}
 
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer img{height:28px;mix-blend-mode:screen}
+footer img{height:16px;width:auto;opacity:.7}
 
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -321,7 +340,7 @@ footer img{height:28px;mix-blend-mode:screen}
 
 <!-- NAV -->
 <nav class="top">
-  <a href="#inicio" class="brand" aria-label="Inicio"><img src="assets/logo.png" alt="DevWeb Cristobal"></a>
+  <a href="#inicio" class="brand" aria-label="Inicio"><img src="assets/logo-wordmark.png" alt="DevWeb"></a>
   <div class="navlinks" id="navlinks">
     <a href="#trabajos">Trabajos</a>
     <a href="#estilos">Estilos</a>
@@ -395,6 +414,7 @@ footer img{height:28px;mix-blend-mode:screen}
       <a class="work reveal" href="https://viciocomidarapida.cl" target="_blank" rel="noopener">
         <div class="shot"><img src="assets/work/viciocomidarapida.jpg" alt="Sitio web de Vicio Comida Rápida" loading="lazy"><div class="bar"><i></i><i></i><i></i><em>viciocomidarapida.cl</em></div></div>
         <div class="info"><div><h3>Vicio</h3><p>Street food · Comida al paso</p>
+          <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg><span>Menú digital donde el cliente <b>arma su pedido</b> y lo envía <b>listo por WhatsApp</b>.</span></div>
           <div class="tags"><span class="tag">Menú digital</span><span class="tag">Pedido por WhatsApp</span><span class="tag">Branding</span></div></div>
           <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
@@ -552,12 +572,14 @@ footer img{height:28px;mix-blend-mode:screen}
     <span class="eyebrow">// Cómo trabajo</span>
     <h2 class="title reveal">De la idea a online<br>en 4 pasos.</h2>
     <div class="steps">
-      <div class="step reveal"><span class="n">01</span><h4>Conversamos</h4><p>Me cuentas de tu negocio por Instagram o WhatsApp y te envío una cotización sin costo.</p></div>
+      <div class="step reveal"><span class="n">01</span><h4>Conversamos</h4><p>Me cuentas de tu negocio por Instagram y te envío una cotización sin costo.</p></div>
       <div class="step reveal"><span class="n">02</span><h4>Diseño</h4><p>Te muestro una propuesta visual con el estilo que elegiste. Ajustamos hasta que te guste.</p></div>
       <div class="step reveal"><span class="n">03</span><h4>Desarrollo</h4><p>Construyo la web rápida, adaptada a celular y lista para Google.</p></div>
       <div class="step reveal"><span class="n">04</span><h4>Pagas y lanzamos</h4><p>Cuando la web está lista y te gusta, pagas. Activo tu dominio .cl y queda 100% operativa.</p></div>
     </div>
 
+    <div class="faq-wrap">
+    <h3 class="reveal">Preguntas<br>frecuentes<small>¿Otra duda? Escríbeme por Instagram.</small></h3>
     <div class="faq">
       <details><summary>¿Cuándo pago?</summary><p>Al final. Construyo tu web y la revisamos juntos. Cuando estés conforme y hagas el pago, activo tu dominio y la web queda 100% operativa.</p></details>
       <details><summary>¿Qué incluye la mensualidad?</summary><p>El dominio .cl (lo compro y lo administro yo), el hosting y la seguridad para que tu web esté siempre online, más soporte cuando lo necesites.</p></details>
@@ -565,6 +587,7 @@ footer img{height:28px;mix-blend-mode:screen}
       <details><summary>¿Qué es el carrito a WhatsApp?</summary><p>Tu cliente elige productos en tu web y, al terminar, se abre WhatsApp con el pedido ya escrito (productos, cantidades y total). Tú solo confirmas. Tiene el mismo precio que una landing.</p></details>
       <details><summary>¿Y si quiero cobrar online?</summary><p>Con el plan Tienda con pagos online tus clientes pagan directamente en tu web con Webpay, Mercado Pago u otra pasarela, usando débito, crédito o prepago.</p></details>
       <details><summary>¿Necesito tener logo y fotos?</summary><p>Ayuda, pero no es obligatorio. Conversamos y vemos qué tienes para armar la mejor web posible.</p></details>
+    </div>
     </div>
   </div>
 </section>
@@ -595,7 +618,7 @@ footer img{height:28px;mix-blend-mode:screen}
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo.png" alt="DevWeb Cristobal">
+    <img src="assets/logo-wordmark.png" alt="DevWeb">
     <span>© <span id="yr"></span> DevWeb Cristobal · Hecho a mano en Chile</span>
     <a href="https://www.instagram.com/developweb.cl/" target="_blank" rel="noopener">Instagram ↗</a>
   </div>
@@ -690,7 +713,7 @@ const code = [
   ['k','const '],['f','web'],['t',' = {\n'],
   ['t','  diseño: '],['s','"a medida"'],['t',',\n'],
   ['t','  celular: '],['s','"perfecto"'],['t',',\n'],
-  ['t','  pedidos: '],['s','"WhatsApp + Webpay"'],['t',',\n'],
+  ['t','  pedidos: '],['s','"WhatsApp + pago online"'],['t',',\n'],
   ['t','  google: '],['s','"bien posicionada"'],['t',',\n'],
   ['t','  dueño: '],['s','"tú 😎"'],['t','\n};\n\n'],
   ['f','lanzar'],['t','(web); '],['c','// 🚀 listo']
