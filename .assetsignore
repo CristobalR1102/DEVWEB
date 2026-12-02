@@ -1,0 +1,7 @@
+# No publicar estos archivos como assets del Worker
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+.gitignore
+.assetsignore
+.claude
