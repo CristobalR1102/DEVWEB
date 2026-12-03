@@ -334,6 +334,30 @@ footer img{height:16px;width:auto;opacity:.7}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
+/* ventana "qué incluye" */
+.more{align-self:center;margin-bottom:14px;font-size:.9rem;font-weight:600;color:var(--acc);text-decoration:underline;text-underline-offset:4px;padding:6px 10px}
+.inc{margin:auto;width:min(640px,100% - 24px);max-width:none;max-height:min(84dvh,760px);padding:0;border:1px solid var(--line2);border-radius:22px;background:var(--bg2);color:var(--fg);flex-direction:column;overflow:hidden;color-scheme:dark}
+.inc[open]{display:flex}
+.inc.big{width:calc(100% - 24px);height:calc(100dvh - 24px);max-height:none}
+.inc::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+html:has(.inc[open]){overflow:hidden}
+.inc-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:22px 24px 16px;border-bottom:1px solid var(--line)}
+.inc-head h3{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:6px}
+.inc-head p{color:var(--mut);font-size:.82rem;margin-top:6px}
+.inc-tools{display:flex;gap:8px;flex:none}
+.inc-tools button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.inc-tools button:hover{background:var(--line)}
+.inc-tools svg{width:17px;height:17px}
+.inc-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 12px}
+.inc-body details{padding:16px 0}
+.inc-body summary{font-size:1rem;align-items:center}
+.inc-body details p{font-size:.93rem}
+.inc.big .inc-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;align-content:start;align-items:start}
+@media (max-width:760px){.inc.big .inc-body{grid-template-columns:1fr}}
+.inc-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.inc-foot .btn{justify-content:center}
+@media (max-width:560px){.inc-foot .btn{width:100%}}
+
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4);transition:transform .2s}
 .wa-float:hover{transform:scale(1.08)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
@@ -575,20 +599,21 @@ footer img{height:16px;width:auto;opacity:.7}
     <span class="eyebrow">// Cómo trabajo</span>
     <h2 class="title reveal">De la idea a online<br>en 4 pasos.</h2>
     <div class="steps">
-      <div class="step reveal"><span class="n">01</span><h4>Conversamos</h4><p>Me cuentas de tu negocio por Instagram y te envío una cotización sin costo.</p></div>
+      <div class="step reveal"><span class="n">01</span><h4>Conversamos</h4><p>Me cuentas de tu negocio por WhatsApp o Instagram y te envío una cotización sin costo.</p></div>
       <div class="step reveal"><span class="n">02</span><h4>Diseño</h4><p>Te muestro una propuesta visual con el estilo que elegiste. Ajustamos hasta que te guste.</p></div>
       <div class="step reveal"><span class="n">03</span><h4>Desarrollo</h4><p>Construyo la web rápida, adaptada a celular y lista para Google.</p></div>
       <div class="step reveal"><span class="n">04</span><h4>Pagas y lanzamos</h4><p>Cuando la web está lista y te gusta, pagas. Activo tu dominio .cl y queda 100% operativa.</p></div>
     </div>
 
     <div class="faq-wrap">
-    <h3 class="reveal">Preguntas<br>frecuentes<small>¿Otra duda? Escríbeme por Instagram.</small></h3>
+    <h3 class="reveal">Preguntas<br>frecuentes<small>¿Otra duda? Escríbeme por WhatsApp o Instagram.</small></h3>
     <div class="faq">
       <details><summary>¿Cuándo pago?</summary><p>Al final. Construyo tu web y la revisamos juntos. Cuando estés conforme y hagas el pago, activo tu dominio y la web queda 100% operativa.</p></details>
       <details><summary>¿Qué incluye la mensualidad?</summary><p>El hosting y la seguridad para que tu web esté siempre online, más soporte cuando lo necesites. El dominio .cl se cobra aparte: $10.000 una vez al año (lo compro y lo administro yo).</p></details>
       <details><summary>¿Dan boleta?</summary><p>Sí, puedo emitir boleta de honorarios. Los precios publicados son sin boleta; si la necesitas, se suma el impuesto correspondiente.</p></details>
       <details><summary>¿Qué es el carrito a WhatsApp?</summary><p>Tu cliente elige productos en tu web y, al terminar, se abre WhatsApp con el pedido ya escrito (productos, cantidades y total). Tú solo confirmas. Tiene el mismo precio que una landing.</p></details>
       <details><summary>¿Y si quiero cobrar online?</summary><p>Con el plan Tienda con pagos online tus clientes pagan directamente en tu web con Webpay, Mercado Pago u otra pasarela, usando débito, crédito o prepago.</p></details>
+      <details><summary>¿Qué es una PWA?</summary><p>Es una web que se instala en el celular como una app, con su propio ícono, sin pasar por Play Store ni App Store. En el plan con pagos online, tu panel funciona así y te avisa cuando entra un pedido.</p></details>
       <details><summary>¿Necesito tener logo y fotos?</summary><p>Ayuda, pero no es obligatorio. Conversamos y vemos qué tienes para armar la mejor web posible.</p></details>
     </div>
     </div>
@@ -631,19 +656,53 @@ footer img{height:16px;width:auto;opacity:.7}
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-6.6-5.8c-.5-.7-1-1.7-1-2.8 0-1.2.6-1.7.9-2 .2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
 </a>
 
+<dialog class="inc" id="incDlg" aria-labelledby="incTitle">
+  <div class="inc-head">
+    <div><span class="eyebrow">// Qué incluye</span><h3 id="incTitle"></h3><p class="mono" id="incPrice"></p></div>
+    <div class="inc-tools">
+      <button type="button" id="incBig" aria-label="Agrandar ventana" title="Agrandar" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+      <button type="button" id="incClose" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="inc-body" id="incBody"></div>
+  <div class="inc-foot"><a class="btn btn-acc" id="incCta" href="#" target="_blank" rel="noopener">Quiero este plan</a></div>
+</dialog>
+
 <script>
 /* ======= CONFIGURA AQUÍ ======= */
-const WHATSAPP = "";          // ej: "56912345678" (sin + ni espacios). Vacío = ocultar botones de WhatsApp
+const WHATSAPP = "56920331153"; // ej: "56912345678" (sin + ni espacios). Vacío = ocultar botones de WhatsApp
+const HOSTING = ["Hosting y soporte","La mensualidad mantiene tu web online y segura, con soporte cuando lo necesites. El dominio .cl va aparte: $10.000 al año."];
 const PLANES = [
   { name:"Web + Pedidos por WhatsApp", for:"Landing page o menú con carrito que envía el pedido directo a tu WhatsApp.",
     price:"$30.000", monthly:"$5.000",
-    items:["Diseño a medida en el estilo que elijas","Landing page o menú / catálogo digital","Carrito que arma el pedido y lo envía por WhatsApp","Adaptada a celular","Botones de WhatsApp, Instagram y Google Maps","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"] },
+    items:["Diseño a medida en el estilo que elijas","Landing page o menú / catálogo digital","Carrito que arma el pedido y lo envía por WhatsApp","Adaptada a celular","Botones de WhatsApp, Instagram y Google Maps","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"],
+    detalle:[
+      ["Diseño a medida","Tu web con tu logo, tus colores y tus fotos, en el estilo que elijas."],
+      ["Menú digital","Tu carta o catálogo con fotos y precios, pensado para verse bien en el celular."],
+      ["Pedidos por WhatsApp","El cliente arma su pedido y te llega a WhatsApp ya escrito, con productos, cantidades y total. Tú solo confirmas."],
+      ["Botones de contacto","Para que te escriban por WhatsApp, te sigan en Instagram y sepan cómo llegar con Google Maps."],
+      HOSTING ] },
   { name:"Web + Panel de administración", for:"Todo lo anterior, y tú mismo editas productos, precios y fotos sin depender de nadie.",
     price:"$40.000", monthly:"$10.000",
-    items:["Todo lo del plan anterior","Panel de administración con acceso seguro","Agrega, edita o pausa productos y cambia precios y fotos","Desde el celular o el computador","Como el de Bazzi Chicken y Jardín de Rebeca","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"] },
+    items:["Todo lo del plan anterior","Panel de administración con acceso seguro","Agrega, edita o pausa productos y cambia precios y fotos","Desde el celular o el computador","Como el de Bazzi Chicken y Jardín de Rebeca","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"],
+    detalle:[
+      ["Todo lo del plan anterior","Diseño a medida, menú digital, pedidos por WhatsApp y botones de contacto."],
+      ["Panel de administración","Una zona privada de tu web, con acceso seguro, solo para ti y tu equipo."],
+      ["Tú cambias la carta","Agrega, edita o pausa productos (por ejemplo, cuando se agota algo) y cambia precios y fotos sin depender de nadie."],
+      ["Desde cualquier equipo","Funciona en el celular y en el computador."],
+      HOSTING ] }, 
   { name:"Tienda con pagos online", hot:true, for:"Tus clientes pagan en tu web con Webpay, Mercado Pago u otras pasarelas.",
     price:"$50.000", monthly:"$15.000",
-    items:["Todo lo del plan anterior, con panel incluido","Pagos online: Webpay, Mercado Pago y similares","Débito, crédito y prepago","Carrito y confirmación de pedidos","Adaptada a celular","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"] }
+    items:["Todo lo del plan anterior, con panel incluido","Pagos online: Webpay, Mercado Pago y similares","Carrito y seguimiento del pedido","Dashboard de ventas","Panel de cocina con los pedidos de la web en vivo","App instalable en el celular (PWA) con avisos","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"],
+    detalle:[
+      ["Todo lo del plan anterior","Incluye el panel para cambiar productos, precios y fotos."],
+      ["Pago en la web","Tus clientes pagan al hacer el pedido con débito, crédito o prepago, por Webpay, Mercado Pago o similares. La pasarela cobra su propia comisión."],
+      ["Dashboard de ventas","Un resumen en tu panel: ventas por día, productos más vendidos y la lista de pedidos."],
+      ["Panel de cocina","Los pedidos de la web aparecen en vivo y tu equipo va cambiando el estado: nuevo, preparando, listo."],
+      ["App instalable (PWA)","PWA es una web que se instala en el celular como una app, con su propio ícono, sin bajarla de Play Store ni de App Store."],
+      ["Avisos de pedidos","El celular del local te notifica cuando entra un pedido nuevo."],
+      ["Seguimiento del pedido","Tu cliente tiene un link para ver en qué va su pedido."],
+      HOSTING ] }
 ];
 /* ============================== */
 
@@ -661,9 +720,36 @@ document.getElementById("plans").innerHTML = PLANES.map(p => {
     <div class="price"><b>${p.price}</b><span>pago inicial</span></div>
     <div class="price monthly"><b>+ ${p.monthly}</b><span>al mes</span></div>
     <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
+    <button type="button" class="more" aria-haspopup="dialog">Ver qué incluye</button>
     <a class="btn ${p.hot ? "btn-acc" : "btn-ghost"}" href="${href}" target="_blank" rel="noopener">Quiero este plan</a>
   </div>`;
 }).join("");
+
+/* ventana "qué incluye" */
+const incDlg = document.getElementById("incDlg"), incBig = document.getElementById("incBig"), incBody = document.getElementById("incBody");
+function setBig(on){
+  incDlg.classList.toggle("big", on);
+  incBig.setAttribute("aria-pressed", on);
+  incBig.title = on ? "Achicar" : "Agrandar";
+  incBig.setAttribute("aria-label", incBig.title + " ventana");
+}
+document.querySelectorAll("#plans .more").forEach((btn, i) => btn.onclick = () => {
+  const p = PLANES[i];
+  document.getElementById("incTitle").textContent = p.name;
+  document.getElementById("incPrice").textContent = `${p.price} inicial + ${p.monthly} al mes`;
+  incBody.innerHTML = p.detalle.map(([t, d], n) => `<details ${n === 0 ? "open" : ""}><summary>${t}</summary><p>${d}</p></details>`).join("");
+  document.getElementById("incCta").href = btn.nextElementSibling.href;
+  setBig(false);
+  incDlg.showModal();
+  incBody.scrollTop = 0;
+});
+incBig.onclick = () => {
+  const on = !incDlg.classList.contains("big");
+  setBig(on);
+  incBody.querySelectorAll("details").forEach((d, n) => d.open = on || n === 0);
+};
+document.getElementById("incClose").onclick = () => incDlg.close();
+incDlg.addEventListener("click", e => { if (e.target === incDlg) incDlg.close(); });
 
 /* demos */
 const DEMOS = {
