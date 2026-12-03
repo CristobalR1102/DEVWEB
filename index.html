@@ -613,6 +613,7 @@ html:has(.inc[open]){overflow:hidden}
       <details><summary>¿Dan boleta?</summary><p>Sí, puedo emitir boleta de honorarios. Los precios publicados son sin boleta; si la necesitas, se suma el impuesto correspondiente.</p></details>
       <details><summary>¿Qué es el carrito a WhatsApp?</summary><p>Tu cliente elige productos en tu web y, al terminar, se abre WhatsApp con el pedido ya escrito (productos, cantidades y total). Tú solo confirmas. Tiene el mismo precio que una landing.</p></details>
       <details><summary>¿Y si quiero cobrar online?</summary><p>Con el plan Tienda con pagos online tus clientes pagan directamente en tu web con Webpay, Mercado Pago u otra pasarela, usando débito, crédito o prepago.</p></details>
+      <details><summary>¿Qué es la carta QR?</summary><p>Un código que tu cliente escanea con la cámara del celular y abre tu carta en tu dominio .cl. Va incluido en los tres planes y te lo entrego listo para imprimir.</p></details>
       <details><summary>¿Qué es una PWA?</summary><p>Es una web que se instala en el celular como una app, con su propio ícono, sin pasar por Play Store ni App Store. En el plan con pagos online, tu panel funciona así y te avisa cuando entra un pedido.</p></details>
       <details><summary>¿Necesito tener logo y fotos?</summary><p>Ayuda, pero no es obligatorio. Conversamos y vemos qué tienes para armar la mejor web posible.</p></details>
     </div>
@@ -675,18 +676,19 @@ const HOSTING = ["Hosting y soporte","La mensualidad mantiene tu web online y se
 const PLANES = [
   { name:"Web + Pedidos por WhatsApp", for:"Landing page o menú con carrito que envía el pedido directo a tu WhatsApp.",
     price:"$30.000", monthly:"$5.000",
-    items:["Diseño a medida en el estilo que elijas","Landing page o menú / catálogo digital","Carrito que arma el pedido y lo envía por WhatsApp","Adaptada a celular","Botones de WhatsApp, Instagram y Google Maps","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"],
+    items:["Diseño a medida en el estilo que elijas","Landing page o menú / catálogo digital","Carrito que arma el pedido y lo envía por WhatsApp","Carta QR para tus mesas, con tu dominio","Adaptada a celular","Botones de WhatsApp, Instagram y Google Maps","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"],
     detalle:[
       ["Diseño a medida","Tu web con tu logo, tus colores y tus fotos, en el estilo que elijas."],
       ["Menú digital","Tu carta o catálogo con fotos y precios, pensado para verse bien en el celular."],
       ["Pedidos por WhatsApp","El cliente arma su pedido y te llega a WhatsApp ya escrito, con productos, cantidades y total. Tú solo confirmas."],
+      ["Carta QR","Te entrego un código QR que abre tu carta en tu dominio .cl, listo para imprimir y poner en mesas o mostrador. El cliente lo escanea con la cámara. Aunque cambie la carta, el QR sigue siendo el mismo."],
       ["Botones de contacto","Para que te escriban por WhatsApp, te sigan en Instagram y sepan cómo llegar con Google Maps."],
       HOSTING ] },
   { name:"Web + Panel de administración", for:"Todo lo anterior, y tú mismo editas productos, precios y fotos sin depender de nadie.",
     price:"$40.000", monthly:"$10.000",
     items:["Todo lo del plan anterior","Panel de administración con acceso seguro","Agrega, edita o pausa productos y cambia precios y fotos","Desde el celular o el computador","Como el de Bazzi Chicken y Jardín de Rebeca","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"],
     detalle:[
-      ["Todo lo del plan anterior","Diseño a medida, menú digital, pedidos por WhatsApp y botones de contacto."],
+      ["Todo lo del plan anterior","Diseño a medida, menú digital, carta QR, pedidos por WhatsApp y botones de contacto."],
       ["Panel de administración","Una zona privada de tu web, con acceso seguro, solo para ti y tu equipo."],
       ["Tú cambias la carta","Agrega, edita o pausa productos (por ejemplo, cuando se agota algo) y cambia precios y fotos sin depender de nadie."],
       ["Desde cualquier equipo","Funciona en el celular y en el computador."],
@@ -695,7 +697,7 @@ const PLANES = [
     price:"$50.000", monthly:"$15.000",
     items:["Todo lo del plan anterior, con panel incluido","Pagos online: Webpay, Mercado Pago y similares","Carrito y seguimiento del pedido","Dashboard de ventas","Panel de cocina con los pedidos de la web en vivo","App instalable en el celular (PWA) con avisos","Mensualidad incluye hosting y soporte (dominio .cl aparte, $10.000 al año)"],
     detalle:[
-      ["Todo lo del plan anterior","Incluye el panel para cambiar productos, precios y fotos."],
+      ["Todo lo del plan anterior","Incluye la carta QR y el panel para cambiar productos, precios y fotos."],
       ["Pago en la web","Tus clientes pagan al hacer el pedido con débito, crédito o prepago, por Webpay, Mercado Pago o similares. La pasarela cobra su propia comisión."],
       ["Dashboard de ventas","Un resumen en tu panel: ventas por día, productos más vendidos y la lista de pedidos."],
       ["Panel de cocina","Los pedidos de la web aparecen en vivo y tu equipo va cambiando el estado: nuevo, preparando, listo."],
