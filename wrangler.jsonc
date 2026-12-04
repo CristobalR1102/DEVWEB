@@ -1,0 +1,32 @@
+{
+  "name": "devweb",
+  "account_id": "1427f86432bddd3eda78865ad5507351",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "developweb.cl", "custom_domain": true },
+    { "pattern": "www.developweb.cl", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "persist": true, "invocation_logs": true },
+    "traces": { "enabled": false }
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // El Worker revisa la sesión antes de servir el panel y la API
+    "run_worker_first": ["/admin", "/admin/*", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "devweb-admin",
+      "database_id": "2855f7a8-024b-48bb-9d5d-500afc6a3df2",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
