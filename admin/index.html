@@ -173,10 +173,10 @@ label .hint{font-size:.75rem;color:var(--dim)}
     <div class="grid2">
       <label>Pago inicial (CLP)<input name="setup_fee" type="number" min="0" step="1000" inputmode="numeric"></label>
       <label>Mensualidad (CLP)<input name="monthly_fee" type="number" min="0" step="1000" inputmode="numeric" required></label>
-      <label>Día de cobro<input name="billing_day" type="number" min="1" max="31" required></label>
+      <label id="lblDay">Día de cobro<input name="billing_day" type="number" min="1" max="31" required></label>
       <label>Dominio vence<input name="domain_expires" type="date"></label>
-      <label>Primera mensualidad<input name="start_month" type="month" required></label>
-      <label>Última mensualidad<input name="end_month" type="month"><span class="hint">Vacío si sigue activa</span></label>
+      <label><span id="lblStart">Primera mensualidad</span><input name="start_month" type="month" required></label>
+      <label id="lblEnd">Última mensualidad<input name="end_month" type="month"><span class="hint">Vacío si sigue activa</span></label>
     </div>
     <label>Notas<textarea name="notes" rows="2" maxlength="2000"></textarea></label>
     <div class="f-err" role="alert"></div>
@@ -223,6 +223,7 @@ const PLANES = [
   { name: "Web + Pedidos por WhatsApp", setup: 30000, monthly: 5000 },
   { name: "Web + Panel de administración", setup: 40000, monthly: 10000 },
   { name: "Tienda con pagos online", setup: 50000, monthly: 15000 },
+  { name: "Solo desarrollo (sin mensualidad)", setup: null, monthly: 0 },
   { name: "Otro", setup: null, monthly: null },
 ];
 const KIND_LABEL = { mensualidad: "Mensualidad", inicial: "Pago inicial", dominio: "Dominio", otro: "Otro" };
@@ -363,20 +364,26 @@ function renderSites() {
     const dues = siteDues(s);
     const owed = dues.filter(d => d.overdue);
     const owedAmt = owed.reduce((a, d) => a + d.amount, 0);
+    const noFee = !s.monthly_fee;
     let state;
-    if (s.start_month > CUR) state = `<span class="chip">Desde ${esc(monthLabel(s.start_month))}</span>`;
+    if (noFee) state = `<span class="chip">Solo desarrollo</span>`;
+    else if (s.start_month > CUR) state = `<span class="chip">Desde ${esc(monthLabel(s.start_month))}</span>`;
     else if (!siteActive(s)) state = `<span class="chip">Terminada</span>`;
     else state = `<span class="chip good">Activa</span>`;
-    const debt = owed.length ? `<span class="chip bad">Debe ${money(owedAmt)}</span>` : `<span class="chip good">Al día</span>`;
+    const debt = owed.length ? `<span class="chip bad">Debe ${money(owedAmt)}</span>`
+      : noFee ? (s.setup_fee ? `<span class="chip good">Pagada</span>` : "")
+      : `<span class="chip good">Al día</span>`;
     const totalPaid = payments.filter(p => p.site_id === s.id).reduce((a, p) => a + p.amount, 0);
     return `<div class="card">
       <div class="top2"><h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}</h3>${state}</div>
-      <div>${debt}</div>
+      ${debt ? `<div>${debt}</div>` : ""}
       <dl>
         ${s.client ? `<dt>Cliente</dt><dd>${esc(s.client)}</dd>` : ""}
         ${s.plan ? `<dt>Plan</dt><dd>${esc(s.plan)}</dd>` : ""}
-        <dt>Mensualidad</dt><dd>${money(s.monthly_fee)} · día ${s.billing_day}</dd>
-        <dt>Desde</dt><dd>${esc(monthLabel(s.start_month))}${s.end_month ? " hasta " + esc(monthLabel(s.end_month)) : ""}</dd>
+        ${noFee
+          ? `<dt>Mensualidad</dt><dd>Sin mensualidad</dd><dt>Entregada</dt><dd>${esc(monthLabel(s.start_month))}</dd>`
+          : `<dt>Mensualidad</dt><dd>${money(s.monthly_fee)} · día ${s.billing_day}</dd>
+             <dt>Desde</dt><dd>${esc(monthLabel(s.start_month))}${s.end_month ? " hasta " + esc(monthLabel(s.end_month)) : ""}</dd>`}
         ${s.domain_expires ? `<dt>Dominio</dt><dd>vence ${dateLabel(s.domain_expires)}</dd>` : ""}
         <dt>Total cobrado</dt><dd>${money(totalPaid)}</dd>
         ${s.notes ? `<dt>Notas</dt><dd>${esc(s.notes)}</dd>` : ""}
@@ -442,15 +449,29 @@ $("#planSel").onchange = e => {
   const p = PLANES.find(x => x.name === e.target.value);
   if (p && p.monthly !== null) {
     const f = $("#fSiteForm");
-    f.elements.setup_fee.value = p.setup; f.elements.monthly_fee.value = p.monthly;
+    if (p.setup !== null) f.elements.setup_fee.value = p.setup;
+    f.elements.monthly_fee.value = p.monthly;
   }
+  syncMonthly();
 };
+// Páginas sin mensualidad: no piden día de cobro ni última mensualidad
+function noMonthly() {
+  const v = $("#fSiteForm").elements.monthly_fee.value;
+  return v !== "" && Number(v) === 0;
+}
+function syncMonthly() {
+  const none = noMonthly();
+  $("#lblDay").hidden = $("#lblEnd").hidden = none;
+  $("#lblStart").textContent = none ? "Mes de entrega" : "Primera mensualidad";
+}
+$("#fSiteForm").elements.monthly_fee.oninput = syncMonthly;
 function openSite(s) {
   editingSite = s ? s.id : null;
   const f = $("#fSiteForm");
   $("#dSiteTitle").textContent = s ? "Editar página" : "Nueva página";
   fillForm(f, s || { plan: PLANES[0].name, setup_fee: PLANES[0].setup, monthly_fee: PLANES[0].monthly, billing_day: now.getDate() > 28 ? 1 : now.getDate(), start_month: CUR });
   if (s && !PLANES.some(p => p.name === s.plan)) f.elements.plan.value = "Otro";
+  syncMonthly();
   f.querySelector(".f-err").textContent = "";
   $("#dSite").showModal();
 }
@@ -461,6 +482,7 @@ $("#fSiteForm").onsubmit = async e => {
   btn.disabled = true;
   try {
     const body = formData(f);
+    if (noMonthly()) body.end_month = "";
     if (editingSite) await api("PUT", "/api/sites/" + editingSite, body);
     else await api("POST", "/api/sites", body);
     $("#dSite").close(); toast("Página guardada"); await load();
