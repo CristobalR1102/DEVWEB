@@ -23,7 +23,7 @@
   },
   "vars": {
     // Enlace de reseñas de tu perfil de Google (el que da "Solicita opiniones"). Vacío = /resena vuelve al inicio.
-    "REVIEW_URL": ""
+    "REVIEW_URL": "https://g.page/r/CeNr1C0TuvKWEBM/review"
   },
   "d1_databases": [
     {
