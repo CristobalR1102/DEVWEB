@@ -13,3 +13,4 @@ package-lock.json
 .dev.vars
 .wrangler
 .git
+tools
