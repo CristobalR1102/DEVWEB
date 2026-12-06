@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DevWeb Cristobal · Páginas web para negocios</title>
-<meta name="description" content="Diseño y desarrollo de páginas web para negocios en Chile. Landing pages, webs con menú y pedidos por WhatsApp, tiendas online. Planes mensuales o pago único.">
-<meta property="og:title" content="DevWeb Cristobal · Páginas web que venden">
-<meta property="og:description" content="Webs rápidas, modernas y hechas a medida. Planes mensuales o pago único.">
-<meta property="og:image" content="assets/logo.png">
-<link rel="icon" href="assets/logo.png">
+<title>Páginas web para restaurantes y negocios en Chile | DevWeb</title>
+<meta name="description" content="Diseño páginas web que venden para restaurantes y negocios en Chile: menú digital, carta QR, pedidos por WhatsApp y pagos online. Desde $30.000.">
+<link rel="canonical" href="https://developweb.cl/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevWeb Cristobal">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Páginas web para restaurantes y negocios en Chile | DevWeb">
+<meta property="og:description" content="Webs rápidas, modernas y hechas a medida: menú digital, carta QR, pedidos por WhatsApp y pagos online. Planes mensuales, pagas al final.">
+<meta property="og:url" content="https://developweb.cl/">
+<meta property="og:image" content="https://developweb.cl/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DevWeb: páginas web que venden, no que adornan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Archivo+Black&family=Fraunces:opsz,wght@9..144,300;9..144,600&display=swap" rel="stylesheet">
@@ -361,7 +374,19 @@ html:has(.inc[open]){overflow:hidden}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4);transition:transform .2s}
 .wa-float:hover{transform:scale(1.08)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* servicios */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+.svc{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:var(--bg2);border-radius:20px;padding:26px;transition:.25s}
+.svc:hover{border-color:var(--acc);transform:translateY(-3px)}
+.svc h3{font-size:1.2rem;font-weight:600}
+.svc p{color:var(--mut);font-size:.95rem}
+.svc span{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:.8rem;color:var(--acc)}
+@media (max-width:760px){.svc-grid{grid-template-columns:1fr}}
+footer .flinks{display:flex;gap:6px 18px;flex-wrap:wrap;width:100%;font-size:.85rem}
+footer .flinks a{color:var(--mut)}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://developweb.cl/#website", "url": "https://developweb.cl/", "name": "DevWeb Cristobal", "inLanguage": "es-CL", "publisher": {"@id": "https://developweb.cl/#org"}}, {"@type": "ProfessionalService", "@id": "https://developweb.cl/#org", "name": "DevWeb", "alternateName": ["DevWeb Cristobal", "DEVWEB"], "url": "https://developweb.cl/", "logo": {"@type": "ImageObject", "url": "https://developweb.cl/assets/icon-512.png", "width": 512, "height": 512}, "image": "https://developweb.cl/assets/og-image.jpg", "telephone": "+56920331153", "description": "Diseño y desarrollo de páginas web para restaurantes y negocios en Chile: menú digital, carta QR, pedidos por WhatsApp y pagos online.", "areaServed": {"@type": "Country", "name": "Chile"}, "priceRange": "$30.000 - $50.000 + mensualidad", "knowsAbout": ["Diseño de páginas web", "Carta digital con código QR", "Pedidos por WhatsApp", "Tienda online", "Pagos online con Webpay y Mercado Pago", "SEO local"], "sameAs": ["https://www.instagram.com/developweb.cl/"], "contactPoint": {"@type": "ContactPoint", "telephone": "+56920331153", "contactType": "customer service", "availableLanguage": "es", "areaServed": "CL"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Planes de páginas web", "itemListElement": [{"@type": "Offer", "name": "Web + Pedidos por WhatsApp", "price": "30000", "priceCurrency": "CLP", "description": "Pago inicial de $30.000 más mensualidad de $5.000 que incluye hosting y soporte. Dominio .cl aparte.", "itemOffered": {"@type": "Service", "name": "Web + Pedidos por WhatsApp"}}, {"@type": "Offer", "name": "Web + Panel de administración", "price": "40000", "priceCurrency": "CLP", "description": "Pago inicial de $40.000 más mensualidad de $10.000 que incluye hosting y soporte. Dominio .cl aparte.", "itemOffered": {"@type": "Service", "name": "Web + Panel de administración"}}, {"@type": "Offer", "name": "Tienda con pagos online", "price": "50000", "priceCurrency": "CLP", "description": "Pago inicial de $50.000 más mensualidad de $15.000 que incluye hosting y soporte. Dominio .cl aparte.", "itemOffered": {"@type": "Service", "name": "Tienda con pagos online"}}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuándo pago?", "acceptedAnswer": {"@type": "Answer", "text": "Al final. Construyo tu web y la revisamos juntos. Cuando estés conforme y hagas el pago, activo tu dominio y la web queda 100% operativa."}}, {"@type": "Question", "name": "¿Qué incluye la mensualidad?", "acceptedAnswer": {"@type": "Answer", "text": "El hosting y la seguridad para que tu web esté siempre online, más soporte cuando lo necesites. El dominio .cl se cobra aparte: $10.000 una vez al año (lo compro y lo administro yo)."}}, {"@type": "Question", "name": "¿Dan boleta?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, puedo emitir boleta de honorarios. Los precios publicados son sin boleta; si la necesitas, se suma el impuesto correspondiente."}}, {"@type": "Question", "name": "¿Qué es el carrito a WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Tu cliente elige productos en tu web y, al terminar, se abre WhatsApp con el pedido ya escrito (productos, cantidades y total). Tú solo confirmas. Tiene el mismo precio que una landing."}}, {"@type": "Question", "name": "¿Y si quiero cobrar online?", "acceptedAnswer": {"@type": "Answer", "text": "Con el plan Tienda con pagos online tus clientes pagan directamente en tu web con Webpay, Mercado Pago u otra pasarela, usando débito, crédito o prepago."}}, {"@type": "Question", "name": "¿Qué es la carta QR?", "acceptedAnswer": {"@type": "Answer", "text": "Un código que tu cliente escanea con la cámara del celular y abre tu carta en tu dominio .cl. Va incluido en los tres planes y te lo entrego listo para imprimir."}}, {"@type": "Question", "name": "¿Qué es una PWA?", "acceptedAnswer": {"@type": "Answer", "text": "Es una web que se instala en el celular como una app, con su propio ícono, sin pasar por Play Store ni App Store. En el plan con pagos online, tu panel funciona así y te avisa cuando entra un pedido."}}, {"@type": "Question", "name": "¿Necesito tener logo y fotos?", "acceptedAnswer": {"@type": "Answer", "text": "Ayuda, pero no es obligatorio. Conversamos y vemos qué tienes para armar la mejor web posible."}}]}]}</script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -576,6 +601,21 @@ html:has(.inc[open]){overflow:hidden}
   </div>
 </section>
 
+<!-- SERVICIOS -->
+<section id="servicios" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow">// Servicios</span>
+    <h2 class="title reveal">Lo que hago<br>por tu negocio.</h2>
+    <p class="lead reveal">Webs hechas a medida para negocios de Chile, con todo lo que tu cliente necesita para encontrarte, ver tu carta y comprarte.</p>
+    <div class="svc-grid">
+      <a class="svc reveal" href="/pagina-web-para-restaurantes/"><h3>Página web para restaurantes</h3><p>Carta con fotos, horarios, Google Maps y pedido directo. Para locales de comida que quieren vender más desde el celular.</p><span>Ver más →</span></a>
+      <a class="svc reveal" href="/carta-digital-qr/"><h3>Carta digital con código QR</h3><p>Tus clientes escanean y ven tu carta al tiro, sin app. Cambias precios sin reimprimir. Va incluida en todos los planes.</p><span>Ver más →</span></a>
+      <a class="svc reveal" href="/pedidos-por-whatsapp/"><h3>Pedidos por WhatsApp</h3><p>Un carrito que te envía el pedido ya escrito, con productos, cantidades y total. Sin comisiones por venta.</p><span>Ver más →</span></a>
+      <a class="svc reveal" href="/tienda-online-pagos-webpay/"><h3>Tienda online con pagos</h3><p>Pagos con Webpay y Mercado Pago, panel de cocina en vivo, seguimiento del pedido y app instalable.</p><span>Ver más →</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- PRECIOS -->
 <section id="precios">
   <div class="wrap">
@@ -650,6 +690,12 @@ html:has(.inc[open]){overflow:hidden}
     <img src="assets/logo-wordmark.png" alt="DevWeb">
     <span>© <span id="yr"></span> DevWeb Cristobal · Hecho a mano en Chile</span>
     <a href="https://www.instagram.com/developweb.cl/" target="_blank" rel="noopener">Instagram ↗</a>
+    <nav class="flinks" aria-label="Servicios">
+      <a href="/pagina-web-para-restaurantes/">Página web para restaurantes</a>
+      <a href="/carta-digital-qr/">Carta digital QR</a>
+      <a href="/pedidos-por-whatsapp/">Pedidos por WhatsApp</a>
+      <a href="/tienda-online-pagos-webpay/">Tienda online con pagos</a>
+    </nav>
   </div>
 </footer>
 

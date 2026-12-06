@@ -19,6 +19,10 @@ export default {
     const url = new URL(req.url);
     const path = url.pathname;
     try {
+      if (path === "/resena" || path === "/resena/") {
+        // Enlace corto para que los clientes dejen su reseña en Google
+        return Response.redirect(env.REVIEW_URL || url.origin + "/", 302);
+      }
       if (path.startsWith("/api/")) return await api(req, env, url);
       if (path === "/admin" || path.startsWith("/admin/")) return await adminPage(req, env, url);
     } catch (err) {
@@ -60,10 +64,16 @@ async function api(req, env, url) {
       env.DB.prepare("SELECT * FROM sites ORDER BY name COLLATE NOCASE"),
       env.DB.prepare("SELECT * FROM payments ORDER BY paid_on DESC, id DESC"),
     ]);
-    return json({ sites: sites.results, payments: payments.results });
+    return json({ sites: sites.results, payments: payments.results, review_ready: !!env.REVIEW_URL });
   }
 
   let m;
+  if ((m = path.match(/^\/api\/sites\/(\d+)\/review$/)) && method === "PATCH") {
+    const { status } = await readBody(req);
+    const value = status === "pedida" || status === "dejada" ? status : null;
+    const row = await env.DB.prepare("UPDATE sites SET review_status=? WHERE id=? RETURNING *").bind(value, Number(m[1])).first();
+    return row ? json(row) : json({ error: "No encontrado" }, 404);
+  }
   if ((m = path.match(/^\/api\/(sites|payments)(?:\/(\d+))?$/))) {
     const [, table, idStr] = m;
     const id = idStr ? Number(idStr) : null;

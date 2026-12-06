@@ -19,7 +19,11 @@
     "directory": ".",
     "binding": "ASSETS",
     // El Worker revisa la sesión antes de servir el panel y la API
-    "run_worker_first": ["/admin", "/admin/*", "/api/*"]
+    "run_worker_first": ["/admin", "/admin/*", "/api/*", "/resena", "/resena/"]
+  },
+  "vars": {
+    // Enlace de reseñas de tu perfil de Google (el que da "Solicita opiniones"). Vacío = /resena vuelve al inicio.
+    "REVIEW_URL": ""
   },
   "d1_databases": [
     {

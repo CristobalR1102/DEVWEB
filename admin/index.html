@@ -138,7 +138,7 @@ label .hint{font-size:.75rem;color:var(--dim)}
   <!-- PÁGINAS -->
   <section id="tab-paginas" hidden>
     <div class="head">
-      <div><span class="eyebrow">// Clientes</span><h1>Páginas web</h1></div>
+      <div><span class="eyebrow">// Clientes</span><h1>Páginas web</h1><p id="reviewSummary" style="color:var(--mut);font-size:.9rem;margin-top:4px"></p></div>
       <button class="btn" id="newSite">+ Nueva página</button>
     </div>
     <div class="sites" id="sites"></div>
@@ -228,7 +228,7 @@ const PLANES = [
 ];
 const KIND_LABEL = { mensualidad: "Mensualidad", inicial: "Pago inicial", dominio: "Dominio", otro: "Otro" };
 
-let sites = [], payments = [];
+let sites = [], payments = [], reviewReady = false;
 const $ = s => document.querySelector(s);
 const clp = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
 const money = n => clp.format(n || 0);
@@ -304,7 +304,7 @@ async function api(method, path, body) {
 }
 async function load() {
   const d = await api("GET", "/api/data");
-  sites = d.sites; payments = d.payments;
+  sites = d.sites; payments = d.payments; reviewReady = !!d.review_ready;
   render();
 }
 function toast(msg) {
@@ -359,6 +359,8 @@ function renderResumen() {
 }
 
 function renderSites() {
+  const got = sites.filter(s => s.review_status === "dejada").length, asked = sites.filter(s => s.review_status === "pedida").length;
+  $("#reviewSummary").textContent = sites.length ? `Reseñas en Google: ${got} recibidas · ${asked} pedidas sin respuesta` : "";
   if (!sites.length) { $("#sites").innerHTML = `<div class="empty">Agrega tu primera página con “+ Nueva página”.</div>`; return; }
   $("#sites").innerHTML = sites.map(s => {
     const dues = siteDues(s);
@@ -374,9 +376,17 @@ function renderSites() {
       : noFee ? (s.setup_fee ? `<span class="chip good">Pagada</span>` : "")
       : `<span class="chip good">Al día</span>`;
     const totalPaid = payments.filter(p => p.site_id === s.id).reduce((a, p) => a + p.amount, 0);
+    const rev = s.review_status === "dejada" ? `<span class="chip good">Reseña recibida ★</span>`
+      : s.review_status === "pedida" ? `<span class="chip warn">Reseña pedida</span>` : "";
+    const chips = [debt, rev].filter(Boolean).join(" ");
+    const noAsk = !reviewReady ? "Falta configurar el enlace de reseñas" : !s.phone ? "Falta el WhatsApp del cliente" : "";
+    const reviewBtns = s.review_status === "dejada"
+      ? `<button class="btn ghost sm" data-review-undo="${s.id}">Quitar ★</button>`
+      : `<button class="btn ghost sm" data-review-ask="${s.id}" ${noAsk ? `disabled title="${noAsk}"` : ""}>★ ${s.review_status === "pedida" ? "Recordar reseña" : "Pedir reseña"}</button>`
+        + (s.review_status === "pedida" ? `<button class="btn ghost sm" data-review-done="${s.id}">Ya la dejó</button>` : "");
     return `<div class="card">
       <div class="top2"><h3>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}</h3>${state}</div>
-      ${debt ? `<div>${debt}</div>` : ""}
+      ${chips ? `<div>${chips}</div>` : ""}
       <dl>
         ${s.client ? `<dt>Cliente</dt><dd>${esc(s.client)}</dd>` : ""}
         ${s.plan ? `<dt>Plan</dt><dd>${esc(s.plan)}</dd>` : ""}
@@ -391,6 +401,7 @@ function renderSites() {
       <div class="acts">
         <button class="btn sm" data-pay="${s.id}">+ Pago</button>
         <button class="btn ghost sm" data-history="${s.id}">Ver pagos</button>
+        ${reviewBtns}
         <button class="btn ghost sm" data-edit-site="${s.id}">Editar</button>
         <button class="btn danger sm" data-del-site="${s.id}">Eliminar</button>
       </div></div>`;
@@ -552,6 +563,16 @@ document.addEventListener("click", async e => {
     if (d.pay) openPay(null, { site_id: d.pay, kind: d.kind, period: d.period, amount: d.amount });
     else if (d.editSite) openSite(sites.find(s => s.id === Number(d.editSite)));
     else if (d.editPay) openPay(payments.find(p => p.id === Number(d.editPay)));
+    else if (d.reviewAsk) {
+      const site = sites.find(x => x.id === Number(d.reviewAsk));
+      const first = (site.client || "").trim().split(/\s+/)[0];
+      const msg = `Hola${first ? " " + first : ""}! Gracias por confiar en mí con la web de ${site.name}. Si quedaste conforme, ¿me ayudas con una reseña en Google? Toma 1 minuto: ${location.origin}/resena`;
+      const link = waLink(site.phone, msg);
+      if (link) window.open(link, "_blank", "noopener");
+      if (!site.review_status) { await api("PATCH", `/api/sites/${site.id}/review`, { status: "pedida" }); await load(); }
+    }
+    else if (d.reviewDone) { await api("PATCH", `/api/sites/${d.reviewDone}/review`, { status: "dejada" }); toast("¡Reseña recibida!"); await load(); }
+    else if (d.reviewUndo) { await api("PATCH", `/api/sites/${d.reviewUndo}/review`, { status: "pedida" }); await load(); }
     else if (d.history) { showTab("cobros"); $("#fMonth").value = "all"; $("#fSite").value = d.history; renderPayments(); }
     else if (d.delSite) {
       const s = sites.find(x => x.id === Number(d.delSite));
