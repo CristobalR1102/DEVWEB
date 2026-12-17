@@ -127,6 +127,10 @@ label .hint{font-size:.75rem;color:var(--dim)}
       <button class="btn" data-new-payment>+ Registrar pago</button>
     </div>
     <div class="kpis" id="kpis"></div>
+    <div id="requestsBox" hidden>
+      <h2>Pedidos de clientes</h2>
+      <div class="list" id="requests"></div>
+    </div>
     <h2>Por cobrar</h2>
     <div class="list" id="dues"></div>
     <div id="domainsBox" hidden>
@@ -169,6 +173,10 @@ label .hint{font-size:.75rem;color:var(--dim)}
       <label>WhatsApp<input name="phone" inputmode="tel" placeholder="+56 9 1234 5678" maxlength="40"></label>
     </div>
     <label>URL<input name="url" placeholder="https://..." maxlength="300"></label>
+    <div class="grid2">
+      <label>Correo del cliente<input name="email" type="email" maxlength="200"><span class="hint">Con este entra a /clientes</span></label>
+      <label>Funciona en<select name="hosting"><option value="">Sin indicar</option><option>Cloudflare</option><option>Vercel</option><option>Otro</option></select></label>
+    </div>
     <label>Plan<select name="plan" id="planSel"></select></label>
     <div class="grid2">
       <label>Pago inicial (CLP)<input name="setup_fee" type="number" min="0" step="1000" inputmode="numeric"></label>
@@ -228,7 +236,7 @@ const PLANES = [
 ];
 const KIND_LABEL = { mensualidad: "Mensualidad", inicial: "Pago inicial", dominio: "Dominio", otro: "Otro" };
 
-let sites = [], payments = [], reviewReady = false;
+let sites = [], payments = [], requests = [], reviewReady = false;
 const $ = s => document.querySelector(s);
 const clp = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
 const money = n => clp.format(n || 0);
@@ -304,7 +312,7 @@ async function api(method, path, body) {
 }
 async function load() {
   const d = await api("GET", "/api/data");
-  sites = d.sites; payments = d.payments; reviewReady = !!d.review_ready;
+  sites = d.sites; payments = d.payments; requests = d.requests || []; reviewReady = !!d.review_ready;
   render();
 }
 function toast(msg) {
@@ -313,7 +321,25 @@ function toast(msg) {
 }
 
 /* ---------- Render ---------- */
-function render() { renderResumen(); renderSites(); renderPayments(); }
+function render() { renderResumen(); renderRequests(); renderSites(); renderPayments(); }
+
+function renderRequests() {
+  const open = requests.filter(r => r.status !== "listo");
+  $("#requestsBox").hidden = !open.length;
+  $("#requests").innerHTML = open.map(r => {
+    const s = sites.find(x => x.id === r.site_id);
+    return `<div class="row">
+      <div class="main"><div class="t">${esc(s ? s.name : "(eliminada)")}</div><div class="s">${r.kind === "datos" ? "Datos personales (responder en 30 días) · " : ""}${esc(r.text)} · ${dateLabel(r.created_at.slice(0, 10))}</div></div>
+      <select data-request="${r.id}" aria-label="Estado">${["recibido", "en proceso", "listo"].map(v => `<option${v === r.status ? " selected" : ""}>${v}</option>`).join("")}</select>
+    </div>`;
+  }).join("");
+}
+document.addEventListener("change", async e => {
+  const id = e.target.dataset.request;
+  if (!id) return;
+  try { await api("PATCH", "/api/requests/" + id, { status: e.target.value }); toast("Estado guardado"); await load(); }
+  catch (err) { toast(err.message); }
+});
 
 function renderResumen() {
   $("#hoy").textContent = "// " + new Intl.DateTimeFormat("es-CL", { weekday: "long", day: "numeric", month: "long" }).format(now);

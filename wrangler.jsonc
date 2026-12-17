@@ -19,11 +19,14 @@
     "directory": ".",
     "binding": "ASSETS",
     // El Worker revisa la sesión antes de servir el panel y la API
-    "run_worker_first": ["/admin", "/admin/*", "/api/*", "/resena", "/resena/"]
+    "run_worker_first": ["/admin", "/admin/*", "/api/*", "/clientes", "/clientes/*", "/resena", "/resena/"]
   },
   "vars": {
     // Enlace de reseñas de tu perfil de Google (el que da "Solicita opiniones"). Vacío = /resena vuelve al inicio.
-    "REVIEW_URL": "https://g.page/r/CeNr1C0TuvKWEBM/review"
+    "REVIEW_URL": "https://g.page/r/CeNr1C0TuvKWEBM/review",
+    // Cloudflare Access de /clientes. Con ACCESS_AUD vacío no entra nadie.
+    "ACCESS_TEAM": "cristobalr1102.cloudflareaccess.com",
+    "ACCESS_AUD": ""
   },
   // Vistas previas de los PR (npx wrangler preview). Sin base de datos a propósito:
   // así una vista previa nunca lee ni borra los clientes y pagos reales del panel.

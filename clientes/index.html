@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clientes · DevWeb</title>
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--bg2:#0d0d0f;--line:#1f1f23;--line2:#2c2c32;--fg:#f4f4f5;--mut:#9a9aa3;--dim:#74747e;--acc:#c8ff3d;--r:18px;
+  --sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{width:min(1040px,100% - 32px);margin-inline:auto}
+.mut{color:var(--mut)}
+.small{font-size:.86rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
+header img{height:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.93rem;text-decoration:none}
+.acc{background:var(--acc);color:#0a0a0a}
+.ghost{border:1px solid var(--line2)}
+.btn:disabled{opacity:.5}
+textarea,select{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+label{display:block;font-size:.86rem;color:var(--mut);margin:14px 0 6px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);padding:22px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;line-height:1.15}
+h2{font-size:1.2rem;margin:28px 0 12px}
+h3{font-size:1.05rem}
+nav{display:flex;gap:6px;overflow-x:auto;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+nav button{padding:9px 14px;border-radius:999px;color:var(--mut);white-space:nowrap}
+nav button[aria-current=true]{background:var(--acc);color:#000;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
+.pill.ok{border-color:rgba(200,255,61,.35);color:var(--acc)}
+.pill.wait{border-color:rgba(255,190,60,.4);color:#ffbe3c}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:.92rem}
+dt{color:var(--dim)}
+dd{text-align:right;overflow-wrap:anywhere}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:420px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500}
+tr:last-child td{border-bottom:0}
+ul.items{list-style:none;margin-top:12px;font-size:.92rem;color:var(--mut)}
+ul.items li{padding:4px 0 4px 18px;position:relative}
+ul.items li::before{content:"✦";position:absolute;left:0;color:var(--acc);font-size:.7rem;top:8px}
+.price{font-size:1.9rem;font-weight:600;letter-spacing:-.03em;margin-top:8px}
+.price small{font-size:.9rem;color:var(--mut);font-weight:400}
+.current{border-color:var(--acc)}
+.stack>*+*{margin-top:10px}
+dialog{margin:auto;width:min(680px,100% - 32px);max-height:85vh;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:var(--r);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h3{margin:16px 0 4px}
+footer{margin:48px 0 28px;padding-top:18px;border-top:1px solid var(--line);font-size:.84rem;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.link{text-decoration:underline;color:var(--mut);padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="/"><img src="/assets/logo-wordmark.png" alt="DevWeb"></a>
+    <a class="btn ghost" href="/cdn-cgi/access/logout">Salir</a>
+  </header>
+
+  <main>
+    <h1 id="hello">Área de clientes</h1>
+    <p class="mut" id="sub">Cargando…</p>
+
+    <div id="portal" hidden>
+      <div id="pickBox" hidden><label for="pick">Página</label><select id="pick"></select></div>
+      <nav id="tabs">
+        <button data-tab="apps">Mis apps</button>
+        <button data-tab="plan">Mi plan</button>
+        <button data-tab="cambios">Pedir un cambio</button>
+        <button data-tab="servicios">Servicios</button>
+        <button data-tab="datos">Mis datos</button>
+      </nav>
+
+      <section data-panel="apps">
+        <h2>Dónde funciona lo tuyo</h2>
+        <div id="app"></div>
+      </section>
+
+      <section data-panel="plan">
+        <h2>Tu plan</h2>
+        <div class="card" id="myplan"></div>
+        <h2>Pagos registrados</h2>
+        <div class="table"><table><thead><tr><th>Fecha</th><th>Detalle</th><th>Monto</th></tr></thead><tbody id="pays"></tbody></table></div>
+      </section>
+
+      <section data-panel="cambios">
+        <h2>Pide un cambio</h2>
+        <form class="card" id="changeForm">
+          <label for="what" style="margin-top:0">¿Qué necesitas?</label>
+          <textarea id="what" rows="3" required maxlength="500" placeholder="Ej: cambiar el precio de la promo familiar"></textarea>
+          <button class="btn acc" style="margin-top:14px">Enviar pedido</button>
+          <p class="small mut" role="status" id="changeMsg" style="margin-top:8px"></p>
+        </form>
+        <h2>Tus pedidos</h2>
+        <div class="stack" id="changes"></div>
+      </section>
+
+      <section data-panel="servicios">
+        <h2>Lo que te puedo ofrecer</h2>
+        <div class="grid" id="plans"></div>
+        <p class="small mut" style="margin-top:12px">El precio grande es por la creación y se paga al final. La mensualidad incluye hosting y soporte. Dominio .cl aparte: $10.000 al año. La carta QR va incluida en los tres planes.</p>
+        <h2>Además</h2>
+        <div class="card row"><div><h3>Sistema de caja para tu local</h3><p class="mut small">Caja, mesas, cocina, delivery y cierre del día.</p></div><a class="btn ghost" data-wa="Hola, quiero saber del sistema de caja">Cotizar por WhatsApp</a></div>
+      </section>
+
+      <section data-panel="datos">
+        <h2>Lo que guardamos de ti</h2>
+        <div class="card" id="mydata"></div>
+        <button class="btn ghost" id="export" style="margin-top:12px">Descargar mis datos</button>
+        <h2>Ejercer un derecho</h2>
+        <form class="card" id="rightForm">
+          <label for="right" style="margin-top:0">Quiero</label>
+          <select id="right">
+            <option>Acceder a mis datos</option><option>Corregir un dato</option><option>Eliminar mis datos</option>
+            <option>Oponerme a un uso</option><option>Recibir mis datos para llevarlos a otro servicio</option><option>Bloquear temporalmente un uso</option>
+          </select>
+          <label for="detail">Detalle</label>
+          <textarea id="detail" rows="2" maxlength="400"></textarea>
+          <button class="btn acc" style="margin-top:14px">Enviar solicitud</button>
+          <p class="small mut" role="status" id="rightMsg" style="margin-top:8px"></p>
+        </form>
+        <div class="stack" id="rights" style="margin-top:12px"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>DevWeb · Cristóbal</span>
+    <span><button class="link" id="openPrivacy">Política de privacidad</button> · <a class="link" data-wa="Hola, necesito ayuda">Soporte por WhatsApp</a></span>
+  </footer>
+</div>
+
+<dialog id="privacy" aria-labelledby="pt">
+  <div class="row"><h2 id="pt" style="margin:0">Política de privacidad</h2><button class="btn ghost" id="closePrivacy">Cerrar</button></div>
+  <h3>Quién es responsable</h3><p>Cristóbal, que trabaja como DevWeb. Contacto: WhatsApp +56 9 2033 1153.</p>
+  <h3>Qué datos guardamos</h3><p>Correo, nombre, teléfono, nombre del negocio, plan, pagos y lo que nos pides. No guardamos contraseñas ni datos de tarjetas.</p>
+  <h3>Para qué y con qué base</h3><p>Para darte acceso, prestar el servicio contratado y cobrarlo (ejecución del contrato) y para cumplir obligaciones tributarias (obligación legal). No los vendemos ni los usamos para publicidad de terceros.</p>
+  <h3>Quién más interviene</h3><p>Cloudflare (alojamiento, base de datos y acceso), WhatsApp (cuando nos escribes) y Google Fonts (tipografías). Algunos procesan datos fuera de Chile.</p>
+  <h3>Cuánto tiempo</h3><p>Mientras seas cliente y, después, solo lo que la ley obligue a conservar.</p>
+  <h3>Tus derechos</h3><p>Acceso, rectificación, supresión, oposición, portabilidad y bloqueo (Ley 21.719). Pídelos en "Mis datos" o por WhatsApp. Respondemos dentro de 30 días corridos, prorrogables una vez por otros 30. Si no quedas conforme, puedes reclamar ante la Agencia de Protección de Datos Personales.</p>
+  <h3>Cookies y seguridad</h3><p>Solo la cookie necesaria para mantener tu sesión. El acceso es con un código enviado a tu correo y cada cliente ve únicamente lo suyo.</p>
+</dialog>
+
+<script>
+const WA = "56920331153";
+// `match` es el nombre del plan tal como se guarda en el panel.
+const PLANS = [
+  {match:"Web + Pedidos por WhatsApp", n:"Plan 1 · Landing", price:"$30.000", m:"$5.000", items:["Diseño a medida","Landing o menú digital","Pedidos por WhatsApp","Carta QR"]},
+  {match:"Web + Panel de administración", n:"Plan 2 · Con panel", price:"$40.000", m:"$10.000", items:["Todo lo del plan 1","Panel para cambiar productos, precios y fotos"]},
+  {match:"Tienda con pagos online", n:"Plan 3 · Pagos online", price:"$50.000", m:"$15.000", items:["Todo lo del plan 2","Webpay, Mercado Pago y similares","Panel de cocina y ventas","App instalable (PWA)"]}
+];
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const list = pairs => { const dl = el("dl"); for (const [k,v] of pairs) if (v) dl.append(el("dt",null,k), el("dd",null,v)); return dl; };
+const money = n => new Intl.NumberFormat("es-CL", {style:"currency", currency:"CLP", maximumFractionDigits:0}).format(n || 0);
+const dmy = d => d ? d.slice(0,10).split("-").reverse().join("-") : "";
+const mes = ym => ym ? new Date(ym + "-15T12:00").toLocaleDateString("es-CL", {month:"long", year:"numeric"}) : "";
+const waUrl = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+const waBtn = (cls, label, text) => { const a = el("a",cls,label); a.href = waUrl(text); a.target = "_blank"; a.rel = "noopener"; return a; };
+const concept = x => x.kind === "mensualidad" ? "Mensualidad " + mes(x.period) : ({inicial:"Pago inicial", dominio:"Dominio"}[x.kind] || "Otro");
+let data = null, current = 0;
+
+// Primera mensualidad sin pagar, con la misma regla del panel.
+function nextDue(s){
+  const paid = new Set(s.payments.filter(x => x.kind === "mensualidad").map(x => x.period));
+  let [y, m] = s.start_month.split("-").map(Number), ym;
+  while (paid.has(ym = `${y}-${String(m).padStart(2,"0")}`)) { m++; if (m > 12) { m = 1; y++; } }
+  if (s.end_month && ym > s.end_month) return "";
+  const day = Math.min(s.billing_day, new Date(y, m, 0).getDate()), due = new Date(y, m - 1, day, 23, 59);
+  return (due < new Date() ? "Pendiente desde " : "") + dmy(`${ym}-${String(day).padStart(2,"0")}`);
+}
+
+function requestCards(items, empty){
+  if (!items.length) return empty ? [el("p","mut",empty)] : [];
+  return items.map(x => {
+    const d = el("div","card row");
+    d.append(el("span",null, `${x.text} · ${dmy(x.created_at)}`), el("span","pill " + (x.status === "listo" ? "ok" : "wait"), x.status));
+    return d;
+  });
+}
+
+function render(){
+  const s = data.sites[current];
+  $("#hello").textContent = "Hola, " + s.name;
+  $("#sub").textContent = data.email;
+
+  const card = el("article","card");
+  card.append(el("h3",null,s.name), list([["Dirección", (s.url || "").replace(/^https?:\/\//i,"")], ["Funciona en", s.hosting], ["Dominio vence", dmy(s.domain_expires)]]));
+  $("#app").replaceChildren(card);
+
+  const level = PLANS.findIndex(p => p.match === s.plan);
+  const planName = level >= 0 ? PLANS[level].n : s.monthly_fee ? "Plan acordado" : "Sin mensualidad";
+  const mine = [el("h3",null,planName)];
+  if (s.monthly_fee) {
+    mine.push(list([["Mensualidad", money(s.monthly_fee)], ["Se paga el día", String(s.billing_day)], ["Próximo pago", nextDue(s)], ["Incluye","Hosting y soporte"]]));
+    const note = el("p","small mut","Tu dominio es tuyo. La web y su diseño son de DevWeb y los usas mientras tu plan esté vigente.");
+    note.style.marginTop = "14px"; mine.push(note);
+  }
+  const up = waBtn("btn acc", level === 2 ? "" : "Quiero subir de plan", `Hola, soy de ${s.name} y quiero subir de plan`);
+  up.style.marginTop = "16px";
+  if (level !== 2) mine.push(up);
+  $("#myplan").replaceChildren(...mine);
+
+  $("#pays").replaceChildren(...s.payments.map(x => {
+    const tr = el("tr");
+    tr.append(el("td",null,dmy(x.paid_on)), el("td",null,concept(x)), el("td",null,money(x.amount)));
+    return tr;
+  }));
+  if (!s.payments.length) { const tr = el("tr"), td = el("td","mut","Sin pagos registrados."); td.colSpan = 3; tr.append(td); $("#pays").append(tr); }
+
+  $("#plans").replaceChildren(...PLANS.map((p,i) => {
+    const c = el("article","card" + (i === level ? " current" : ""));
+    const top = el("div","row"); top.append(el("h3",null,p.n)); if (i === level) top.append(el("span","pill ok","Tu plan"));
+    const price = el("p","price",p.price + " "); price.append(el("small",null,"+ " + p.m + " al mes"));
+    const ul = el("ul","items"); ul.append(...p.items.map(t => el("li",null,t)));
+    c.append(top, price, ul);
+    if (i > level) { const a = waBtn("btn acc", level < 0 ? "Me interesa" : "Quiero subir a este plan", `Hola, soy de ${s.name} y me interesa el ${p.n}`); a.style.marginTop = "16px"; c.append(a); }
+    return c;
+  }));
+
+  $("#changes").replaceChildren(...requestCards(s.requests.filter(x => x.kind === "cambio"), "Todavía no has pedido cambios."));
+  $("#rights").replaceChildren(...requestCards(s.requests.filter(x => x.kind === "datos")));
+  $("#mydata").replaceChildren(list([["Nombre",s.client], ["Correo",data.email], ["Teléfono",s.phone], ["Negocio",s.name], ["Plan",planName]]));
+}
+
+async function load(){
+  const r = await fetch("/clientes/api/data");
+  if (!r.ok) throw new Error();
+  data = await r.json();
+  if (!data.sites.length) {
+    $("#sub").textContent = `${data.email} no está registrado como cliente. Escríbeme por WhatsApp.`;
+    return;
+  }
+  current = Math.min(current, data.sites.length - 1);
+  $("#pickBox").hidden = data.sites.length < 2;
+  $("#pick").replaceChildren(...data.sites.map((s,i) => new Option(s.name, i)));
+  $("#pick").value = current;
+  $("#portal").hidden = false;
+  render();
+}
+const fail = () => { $("#sub").textContent = "No se pudo cargar. Recarga la página para volver a entrar."; };
+
+async function send(kind, text, msg, form){
+  const btn = form.querySelector("button");
+  btn.disabled = true; msg.textContent = "";
+  try {
+    const r = await fetch("/clientes/api/requests", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({site_id:data.sites[current].id, kind, text})});
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "No se pudo enviar");
+    form.reset(); msg.textContent = "Recibido."; await load();
+  } catch (err) { msg.textContent = err.message; }
+  btn.disabled = false;
+}
+
+function tab(name){
+  $$("[data-panel]").forEach(s => s.hidden = s.dataset.panel !== name);
+  $$("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === name));
+}
+$("#tabs").onclick = e => { if (e.target.dataset.tab) tab(e.target.dataset.tab); };
+$("#pick").onchange = e => { current = Number(e.target.value); render(); };
+$("#changeForm").onsubmit = e => { e.preventDefault(); const t = $("#what").value.trim(); if (t) send("cambio", t, $("#changeMsg"), e.target); };
+$("#rightForm").onsubmit = e => { e.preventDefault(); const d = $("#detail").value.trim(); send("datos", $("#right").value + (d ? ": " + d : ""), $("#rightMsg"), e.target); };
+$("#export").onclick = () => {
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
+  a.download = "mis-datos.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("#openPrivacy").onclick = () => $("#privacy").showModal();
+$("#closePrivacy").onclick = () => $("#privacy").close();
+$$("[data-wa]").forEach(a => { a.href = waUrl(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+tab("apps");
+load().catch(fail);
+</script>
+</body>
+</html>
