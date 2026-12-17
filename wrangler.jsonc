@@ -26,7 +26,7 @@
     "REVIEW_URL": "https://g.page/r/CeNr1C0TuvKWEBM/review",
     // Cloudflare Access de /clientes. Con ACCESS_AUD vacío no entra nadie.
     "ACCESS_TEAM": "cristobalr1102.cloudflareaccess.com",
-    "ACCESS_AUD": ""
+    "ACCESS_AUD": "4f3bb652f840b80b11090316ce79ce68be44d27529ade2e895df836f0a3a16ed"
   },
   // Vistas previas de los PR (npx wrangler preview). Sin base de datos a propósito:
   // así una vista previa nunca lee ni borra los clientes y pagos reales del panel.
