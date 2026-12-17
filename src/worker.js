@@ -42,7 +42,9 @@ async function adminPage(req, env, url) {
   if (!(await isAuthed(req, env))) {
     return withHeaders(new Response(LOGIN_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
   }
-  const res = await env.ASSETS.fetch(new Request(url.origin + "/admin/", req));
+  // /admin/ver/?id=N muestra la pantalla del cliente, con la sesión del panel.
+  const page = url.pathname.startsWith("/admin/ver") ? "/clientes/" : "/admin/";
+  const res = await env.ASSETS.fetch(new Request(url.origin + page, req));
   return withHeaders(res);
 }
 
@@ -59,22 +61,10 @@ async function clientArea(req, env, url) {
     return withHeaders(await env.ASSETS.fetch(new Request(url.origin + "/clientes/", req)));
   }
 
-  // Solo las columnas que el cliente puede ver: las notas del panel no salen.
-  const { results: sites } = await env.DB.prepare(
-    `SELECT id, name, client, phone, url, plan, setup_fee, monthly_fee, billing_day, start_month, end_month, domain_expires, hosting
-     FROM sites WHERE email=? ORDER BY name COLLATE NOCASE`
-  ).bind(email).all();
+  const sites = await clientSites(env, "email=?", email);
 
   if (path === "/clientes/api/data" && req.method === "GET") {
-    for (const s of sites) {
-      const [payments, requests] = await env.DB.batch([
-        env.DB.prepare("SELECT kind, period, amount, paid_on FROM payments WHERE site_id=? ORDER BY paid_on DESC, id DESC").bind(s.id),
-        env.DB.prepare("SELECT kind, text, status, created_at FROM requests WHERE site_id=? ORDER BY id DESC").bind(s.id),
-      ]);
-      s.payments = payments.results;
-      s.requests = requests.results;
-    }
-    return json({ email, sites });
+    return json({ email, sites: await withDetails(env, sites) });
   }
 
   if (path === "/clientes/api/requests" && req.method === "POST") {
@@ -91,6 +81,27 @@ async function clientArea(req, env, url) {
     return json({ ok: true }, 201);
   }
   return json({ error: "No encontrado" }, 404);
+}
+
+// Solo las columnas que el cliente puede ver: las notas del panel no salen.
+async function clientSites(env, where, value) {
+  const { results } = await env.DB.prepare(
+    `SELECT id, name, client, phone, url, plan, setup_fee, monthly_fee, billing_day, start_month, end_month, domain_expires, hosting
+     FROM sites WHERE ${where} ORDER BY name COLLATE NOCASE`
+  ).bind(value).all();
+  return results;
+}
+
+async function withDetails(env, sites) {
+  for (const s of sites) {
+    const [payments, requests] = await env.DB.batch([
+      env.DB.prepare("SELECT kind, period, amount, paid_on FROM payments WHERE site_id=? ORDER BY paid_on DESC, id DESC").bind(s.id),
+      env.DB.prepare("SELECT kind, text, status, created_at FROM requests WHERE site_id=? ORDER BY id DESC").bind(s.id),
+    ]);
+    s.payments = payments.results;
+    s.requests = requests.results;
+  }
+  return sites;
 }
 
 // Comprueba la firma del token que agrega Access. Si falta configuración, no entra nadie.
@@ -140,6 +151,13 @@ async function api(req, env, url) {
   }
 
   let m;
+  if ((m = path.match(/^\/api\/preview\/(\d+)$/)) && method === "GET") {
+    const site = await env.DB.prepare("SELECT email FROM sites WHERE id=?").bind(Number(m[1])).first();
+    if (!site) return json({ error: "No encontrado" }, 404);
+    // Con correo, el cliente ve todas las páginas que lo comparten.
+    const sites = site.email ? await clientSites(env, "email=?", site.email) : await clientSites(env, "id=?", Number(m[1]));
+    return json({ email: site.email, sites: await withDetails(env, sites) });
+  }
   if ((m = path.match(/^\/api\/sites\/(\d+)\/review$/)) && method === "PATCH") {
     const { status } = await readBody(req);
     const value = status === "pedida" || status === "dejada" ? status : null;

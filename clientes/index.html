@@ -40,6 +40,7 @@ nav button[aria-current=true]{background:var(--acc);color:#000;font-weight:600}
 .pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
 .pill.ok{border-color:rgba(200,255,61,.35);color:var(--acc)}
 .pill.wait{border-color:rgba(255,190,60,.4);color:#ffbe3c}
+p.pill{white-space:normal;margin-bottom:12px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:.92rem}
 dt{color:var(--dim)}
 dd{text-align:right;overflow-wrap:anywhere}
@@ -171,7 +172,14 @@ const mes = ym => ym ? new Date(ym + "-15T12:00").toLocaleDateString("es-CL", {m
 const waUrl = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const waBtn = (cls, label, text) => { const a = el("a",cls,label); a.href = waUrl(text); a.target = "_blank"; a.rel = "noopener"; return a; };
 const concept = x => x.kind === "mensualidad" ? "Mensualidad " + mes(x.period) : ({inicial:"Pago inicial", dominio:"Dominio"}[x.kind] || "Otro");
-let data = null, current = 0;
+let data = null, current = 0, opened = false;
+// En /admin/ver/?id=N el dueño mira la pantalla de un cliente: nada se envía.
+const PREVIEW = location.pathname.startsWith("/admin/") ? Number(new URLSearchParams(location.search).get("id")) : null;
+if (PREVIEW !== null) {
+  const back = $("header .btn"); back.href = "/admin/#paginas"; back.textContent = "Volver al panel";
+  $("header").after(el("p","pill wait","Vista previa: así lo ve el cliente. Los envíos están desactivados."));
+  $$("form button").forEach(b => b.disabled = true);
+}
 
 // Primera mensualidad sin pagar, con la misma regla del panel.
 function nextDue(s){
@@ -195,7 +203,7 @@ function requestCards(items, empty){
 function render(){
   const s = data.sites[current];
   $("#hello").textContent = "Hola, " + s.name;
-  $("#sub").textContent = data.email;
+  $("#sub").textContent = data.email || "Sin correo anotado: todavía no puede entrar.";
 
   const card = el("article","card");
   card.append(el("h3",null,s.name), list([["Dirección", (s.url || "").replace(/^https?:\/\//i,"")], ["Funciona en", s.hosting], ["Dominio vence", dmy(s.domain_expires)]]));
@@ -237,9 +245,10 @@ function render(){
 }
 
 async function load(){
-  const r = await fetch("/clientes/api/data");
+  const r = await fetch(PREVIEW === null ? "/clientes/api/data" : "/api/preview/" + PREVIEW);
   if (!r.ok) throw new Error();
   data = await r.json();
+  if (PREVIEW !== null && !opened) { opened = true; current = Math.max(0, data.sites.findIndex(s => s.id === PREVIEW)); }
   if (!data.sites.length) {
     $("#sub").textContent = `${data.email} no está registrado como cliente. Escríbeme por WhatsApp.`;
     return;
@@ -254,6 +263,7 @@ async function load(){
 const fail = () => { $("#sub").textContent = "No se pudo cargar. Recarga la página para volver a entrar."; };
 
 async function send(kind, text, msg, form){
+  if (PREVIEW !== null) return;
   const btn = form.querySelector("button");
   btn.disabled = true; msg.textContent = "";
   try {
