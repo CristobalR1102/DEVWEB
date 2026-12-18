@@ -205,15 +205,27 @@ function render(){
   $("#hello").textContent = "Hola, " + s.name;
   $("#sub").textContent = data.email || "Sin correo anotado: todavía no puede entrar.";
 
-  const card = el("article","card");
-  card.append(el("h3",null,s.name), list([["Dirección", (s.url || "").replace(/^https?:\/\//i,"")], ["Funciona en", s.hosting], ["Dominio vence", dmy(s.domain_expires)]]));
-  $("#app").replaceChildren(card);
+  const bare = u => u.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+  const urls = [s.url, ...(s.extra_urls || "").split(/[\n,]+/)].map(u => (u || "").trim()).filter(Boolean);
+  $("#app").replaceChildren(...(urls.length ? urls : [""]).map(u => {
+    const card = el("article","card");
+    card.append(el("h3",null, urls.length > 1 ? bare(u) : s.name), list([["Dirección", bare(u)], ["Funciona en", s.hosting], ["Dominio vence", dmy(s.domain_expires)]]));
+    return card;
+  }));
 
   const level = PLANS.findIndex(p => p.match === s.plan);
-  const planName = level >= 0 ? PLANS[level].n : s.monthly_fee ? "Plan acordado" : "Sin mensualidad";
+  const base = level >= 0 ? PLANS[level].n : s.monthly_fee ? "Plan acordado" : "Sin mensualidad";
+  const planName = urls.length > 1 ? `${base} · ${urls.length} páginas` : base;
   const mine = [el("h3",null,planName)];
   if (s.monthly_fee) {
-    mine.push(list([["Mensualidad", money(s.monthly_fee)], ["Se paga el día", String(s.billing_day)], ["Próximo pago", nextDue(s)], ["Incluye","Hosting y soporte"]]));
+    const price = s.normal_fee > s.monthly_fee ? [["Precio normal", money(s.normal_fee)], ["Tu precio especial", money(s.monthly_fee)]] : [["Mensualidad", money(s.monthly_fee)]];
+    mine.push(list([...price, ["Se paga el día", String(s.billing_day)], ["Próximo pago", nextDue(s)], ["Incluye","Hosting y soporte"]]));
+    const extras = (s.extras || "").split("\n").map(x => x.trim()).filter(Boolean);
+    if (extras.length) {
+      const h = el("p","small mut","Trabajos adicionales incluidos"); h.style.marginTop = "14px";
+      const ul = el("ul","items"); ul.append(...extras.map(t => el("li",null,t)));
+      mine.push(h, ul);
+    }
     const note = el("p","small mut","Tu dominio es tuyo. La web y su diseño son de DevWeb y los usas mientras tu plan esté vigente.");
     note.style.marginTop = "14px"; mine.push(note);
   }

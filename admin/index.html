@@ -177,15 +177,18 @@ label .hint{font-size:.75rem;color:var(--dim)}
       <label>Correo del cliente<input name="email" type="email" maxlength="200"><span class="hint">Con este entra a /clientes</span></label>
       <label>Funciona en<select name="hosting"><option value="">Sin indicar</option><option>Cloudflare</option><option>Vercel</option><option>Otro</option></select></label>
     </div>
+    <label>Otras páginas incluidas<textarea name="extra_urls" rows="2" maxlength="500" placeholder="Una por línea"></textarea></label>
     <label>Plan<select name="plan" id="planSel"></select></label>
     <div class="grid2">
       <label>Pago inicial (CLP)<input name="setup_fee" type="number" min="0" step="1000" inputmode="numeric"></label>
       <label>Mensualidad (CLP)<input name="monthly_fee" type="number" min="0" step="1000" inputmode="numeric" required></label>
       <label id="lblDay">Día de cobro<input name="billing_day" type="number" min="1" max="31" required></label>
       <label>Dominio vence<input name="domain_expires" type="date"></label>
+      <label>Precio normal mensual<input name="normal_fee" type="number" min="0" step="1000" inputmode="numeric"><span class="hint">Solo si cobras menos</span></label>
       <label><span id="lblStart">Primera mensualidad</span><input name="start_month" type="month" required></label>
       <label id="lblEnd">Última mensualidad<input name="end_month" type="month"><span class="hint">Vacío si sigue activa</span></label>
     </div>
+    <label>Trabajos adicionales<textarea name="extras" rows="2" maxlength="1000" placeholder="Uno por línea"></textarea><span class="hint">Lo ve el cliente en Mi plan</span></label>
     <label>Notas<textarea name="notes" rows="2" maxlength="2000"></textarea></label>
     <div class="f-err" role="alert"></div>
     <div class="f-acts">
@@ -421,6 +424,8 @@ function renderSites() {
           : `<dt>Mensualidad</dt><dd>${money(s.monthly_fee)} · día ${s.billing_day}</dd>
              <dt>Desde</dt><dd>${esc(monthLabel(s.start_month))}${s.end_month ? " hasta " + esc(monthLabel(s.end_month)) : ""}</dd>`}
         ${s.domain_expires ? `<dt>Dominio</dt><dd>vence ${dateLabel(s.domain_expires)}</dd>` : ""}
+        ${s.extra_urls ? `<dt>Otras páginas</dt><dd>${esc(s.extra_urls).replace(/\n/g, "<br>")}</dd>` : ""}
+        ${s.extras ? `<dt>Trabajos extra</dt><dd>${esc(s.extras).replace(/\n/g, "<br>")}</dd>` : ""}
         <dt>Total cobrado</dt><dd>${money(totalPaid)}</dd>
         ${s.notes ? `<dt>Notas</dt><dd>${esc(s.notes)}</dd>` : ""}
       </dl>

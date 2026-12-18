@@ -86,7 +86,7 @@ async function clientArea(req, env, url) {
 // Solo las columnas que el cliente puede ver: las notas del panel no salen.
 async function clientSites(env, where, value) {
   const { results } = await env.DB.prepare(
-    `SELECT id, name, client, phone, url, plan, setup_fee, monthly_fee, billing_day, start_month, end_month, domain_expires, hosting
+    `SELECT id, name, client, phone, url, plan, setup_fee, monthly_fee, billing_day, start_month, end_month, domain_expires, hosting, extra_urls, extras, normal_fee
      FROM sites WHERE ${where} ORDER BY name COLLATE NOCASE`
   ).bind(value).all();
   return results;
@@ -246,6 +246,9 @@ function cleanSite(b) {
     notes: str(b.notes, 2000),
     email: str(b.email, 200)?.toLowerCase() ?? null,
     hosting: str(b.hosting, 60),
+    extra_urls: str(b.extra_urls, 500),
+    extras: str(b.extras, 1000),
+    normal_fee: int(b.normal_fee, 1, 100_000_000), // vacío o 0 = sin descuento
   };
   if (!out.name) return { error: "Falta el nombre" };
   if (out.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(out.email)) return { error: "Correo inválido" };
