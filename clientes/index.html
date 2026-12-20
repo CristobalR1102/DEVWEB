@@ -12,6 +12,7 @@
   --sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
+html{color-scheme:dark;scrollbar-gutter:stable}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -32,9 +33,10 @@ label{display:block;font-size:.86rem;color:var(--mut);margin:14px 0 6px}
 h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;line-height:1.15}
 h2{font-size:1.2rem;margin:28px 0 12px}
 h3{font-size:1.05rem}
-nav{display:flex;gap:6px;overflow-x:auto;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-nav button{padding:9px 14px;border-radius:999px;color:var(--mut);white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+nav button:focus-visible{outline-color:#fff}nav button{padding:9px 14px;border-radius:999px;color:var(--mut);white-space:nowrap}
 nav button[aria-current=true]{background:var(--acc);color:#000;font-weight:600}
+@media (max-width:560px){nav{gap:4px}nav button{padding:8px 12px;font-size:.9rem}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
@@ -43,7 +45,12 @@ nav button[aria-current=true]{background:var(--acc);color:#000;font-weight:600}
 p.pill{white-space:normal;margin-bottom:12px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font-size:.92rem}
 dt{color:var(--dim)}
-dd{text-align:right;overflow-wrap:anywhere}
+dd{text-align:right;overflow-wrap:break-word;min-width:0}
+.card dl{max-width:620px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#plans .card{display:flex;flex-direction:column}
+#plans .card .btn{margin-top:auto;align-self:flex-start}
+#plans .card ul.items{margin-bottom:18px}
 .table{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
 table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:420px}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -86,7 +93,7 @@ footer{margin:48px 0 28px;padding-top:18px;border-top:1px solid var(--line);font
 
       <section data-panel="apps">
         <h2>Dónde funciona lo tuyo</h2>
-        <div id="app"></div>
+        <div class="cards" id="app"></div>
       </section>
 
       <section data-panel="plan">
@@ -167,7 +174,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const list = pairs => { const dl = el("dl"); for (const [k,v] of pairs) if (v) dl.append(el("dt",null,k), el("dd",null,v)); return dl; };
 const money = n => new Intl.NumberFormat("es-CL", {style:"currency", currency:"CLP", maximumFractionDigits:0}).format(n || 0);
-const dmy = d => d ? d.slice(0,10).split("-").reverse().join("-") : "";
+const dmy = d => d ? d.slice(0,10).split("-").reverse().join("/") : "";
 const mes = ym => ym ? new Date(ym + "-15T12:00").toLocaleDateString("es-CL", {month:"long", year:"numeric"}) : "";
 const waUrl = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const waBtn = (cls, label, text) => { const a = el("a",cls,label); a.href = waUrl(text); a.target = "_blank"; a.rel = "noopener"; return a; };
@@ -247,7 +254,7 @@ function render(){
     const price = el("p","price",p.price + " "); price.append(el("small",null,"+ " + p.m + " al mes"));
     const ul = el("ul","items"); ul.append(...p.items.map(t => el("li",null,t)));
     c.append(top, price, ul);
-    if (i > level) { const a = waBtn("btn acc", level < 0 ? "Me interesa" : "Quiero subir a este plan", `Hola, soy de ${s.name} y me interesa el ${p.n}`); a.style.marginTop = "16px"; c.append(a); }
+    if (i > level) { const a = waBtn("btn acc", level < 0 ? "Me interesa" : "Quiero subir a este plan", `Hola, soy de ${s.name} y me interesa el ${p.n}`); c.append(a); }
     return c;
   }));
 
