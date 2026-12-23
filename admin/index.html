@@ -78,6 +78,13 @@ h2{font-size:1.05rem;font-weight:600;margin:34px 0 12px}
 .total{margin-left:auto;font-family:var(--mono);color:var(--mut)}
 .total b{color:var(--acc)}
 
+.table{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--bg2);font-size:.9rem}
+.table th,.table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.table th:first-child,.table td:first-child{text-align:left}
+.table th{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:400}
+.table td.neg{color:var(--bad)} .table td.pos{color:var(--acc)}
+.scroll{overflow-x:auto}
+
 select,input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);font-size:.95rem}
 select:focus,input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .filters select{width:auto}
@@ -101,7 +108,8 @@ label .hint{font-size:.75rem;color:var(--dim)}
 @media (max-width:640px){
   .top{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}
   nav{order:3;width:100%;margin:0}
-  nav button{flex:1}
+  nav button{flex:1;padding:8px 2px;font-size:.88rem}
+  .table{font-size:.8rem} .table th,.table td{padding:9px 6px} .table th{font-size:.6rem;letter-spacing:0}
   .logout{margin-left:auto}
 }
 </style>
@@ -114,6 +122,7 @@ label .hint{font-size:.75rem;color:var(--dim)}
       <button data-tab="resumen" aria-current="page">Resumen</button>
       <button data-tab="paginas">Páginas</button>
       <button data-tab="cobros">Cobros</button>
+      <button data-tab="dashboard">Dashboard</button>
     </nav>
     <button class="logout" id="logout">Salir</button>
   </div>
@@ -160,6 +169,24 @@ label .hint{font-size:.75rem;color:var(--dim)}
       <div class="total" id="total"></div>
     </div>
     <div class="list" id="payments"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" hidden>
+    <div class="head">
+      <div><span class="eyebrow">// Emprendimiento</span><h1>Dashboard</h1></div>
+      <button class="btn" id="newExpense">+ Anotar gasto</button>
+    </div>
+    <div class="kpis" id="moneyKpis"></div>
+    <h2>Mes a mes</h2>
+    <div class="scroll"><table class="table">
+      <thead><tr><th>Mes</th><th>Mensualidades</th><th>Gastos</th><th>Queda</th></tr></thead>
+      <tbody id="months"></tbody>
+    </table></div>
+    <h2>Mensualidades de este mes y las que vienen</h2>
+    <div class="list" id="incomes"></div>
+    <h2>Gastos anotados</h2>
+    <div class="list" id="expenses"></div>
   </section>
 </main>
 
@@ -226,6 +253,33 @@ label .hint{font-size:.75rem;color:var(--dim)}
   </form>
 </dialog>
 
+<!-- Modal gasto -->
+<dialog id="dExp">
+  <form id="fExpForm" method="dialog">
+    <h3 id="dExpTitle">Anotar gasto</h3>
+    <label>¿En qué gastaste? *<input name="name" required maxlength="120" placeholder="Dominio, Claude, publicidad..."></label>
+    <div class="grid2">
+      <label>Monto (CLP) *<input name="amount" type="number" min="1" step="1" inputmode="numeric" required></label>
+      <label>Fecha *<input name="spent_on" type="date" required></label>
+      <label>Se repite<select name="frequency" id="expFreq">
+        <option value="una vez">Una vez</option>
+        <option value="mensual">Cada mes</option>
+        <option value="anual">Cada año</option>
+      </select></label>
+      <label>Categoría<select name="category">
+        <option>Dominios</option><option>Hosting</option><option>Software</option><option>Publicidad</option><option>Equipos</option><option>Otro</option>
+      </select></label>
+      <label id="expEndLbl">Último mes<input name="end_month" type="month"><span class="hint">Vacío si sigue</span></label>
+    </div>
+    <label>Notas<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+    <div class="f-err" role="alert"></div>
+    <div class="f-acts">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button class="btn" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -239,7 +293,7 @@ const PLANES = [
 ];
 const KIND_LABEL = { mensualidad: "Mensualidad", inicial: "Pago inicial", dominio: "Dominio", otro: "Otro" };
 
-let sites = [], payments = [], requests = [], reviewReady = false;
+let sites = [], payments = [], requests = [], reviewReady = false, expenses = [];
 const $ = s => document.querySelector(s);
 const clp = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
 const money = n => clp.format(n || 0);
@@ -315,7 +369,7 @@ async function api(method, path, body) {
 }
 async function load() {
   const d = await api("GET", "/api/data");
-  sites = d.sites; payments = d.payments; requests = d.requests || []; reviewReady = !!d.review_ready;
+  sites = d.sites; payments = d.payments; requests = d.requests || []; expenses = d.expenses || []; reviewReady = !!d.review_ready;
   render();
 }
 function toast(msg) {
@@ -324,7 +378,7 @@ function toast(msg) {
 }
 
 /* ---------- Render ---------- */
-function render() { renderResumen(); renderRequests(); renderSites(); renderPayments(); }
+function render() { renderResumen(); renderRequests(); renderSites(); renderPayments(); renderDashboard(); }
 
 function renderRequests() {
   const open = requests.filter(r => r.status !== "listo");
@@ -464,10 +518,81 @@ function renderPayments() {
   }).join("") : `<div class="empty">No hay pagos registrados en este filtro.</div>`;
 }
 
+/* ---------- Dashboard ---------- */
+const FREQ_LABEL = { "una vez": "Una vez", mensual: "Cada mes", anual: "Cada año" };
+const payingIn = m => sites.filter(s => s.monthly_fee > 0 && s.start_month <= m && (!s.end_month || s.end_month >= m));
+function expenseIn(e, m) {
+  const first = e.spent_on.slice(0, 7);
+  if (e.frequency === "una vez") return first === m;
+  if (m < first || (e.end_month && m > e.end_month)) return false;
+  return e.frequency === "mensual" || m.slice(5) === first.slice(5);
+}
+function renderDashboard() {
+  const sum = (l, k) => l.reduce((a, x) => a + x[k], 0);
+  const rows = [];
+  // Desde el primer gasto (máximo 6 meses atrás) hasta 5 meses adelante
+  let from = expenses.reduce((a, e) => e.spent_on.slice(0, 7) < a ? e.spent_on.slice(0, 7) : a, CUR);
+  const [y, mo] = CUR.split("-").map(Number);
+  const floor = ymd(new Date(y, mo - 7, 1)).slice(0, 7), to = ymd(new Date(y, mo + 4, 1)).slice(0, 7);
+  if (from < floor) from = floor;
+  for (let m = from; m <= to; m = nextMonth(m)) {
+    const inc = sum(payingIn(m), "monthly_fee"), out = sum(expenses.filter(e => expenseIn(e, m)), "amount");
+    rows.push({ m, inc, out });
+  }
+  const cur = rows.find(r => r.m === CUR), next = rows.find(r => r.m === nextMonth(CUR));
+  const month = m => monthLabel(m, true).split(" ")[0].toLowerCase();
+  $("#moneyKpis").innerHTML = `
+    <div class="kpi good"><small>Mensualidades de ${month(CUR)}</small><b>${money(cur.inc)}</b><span>${payingIn(CUR).length} clientes</span></div>
+    <div class="kpi good"><small>Mensualidades de ${month(next.m)}</small><b>${money(next.inc)}</b><span>${payingIn(next.m).length} clientes</span></div>
+    <div class="kpi"><small>Gastos de ${month(CUR)}</small><b>${money(cur.out)}</b><span>${expenses.filter(e => expenseIn(e, CUR)).length} anotados</span></div>
+    <div class="kpi ${cur.inc < cur.out ? "bad" : "good"}"><small>Queda en ${month(CUR)}</small><b>${money(cur.inc - cur.out)}</b><span>mensualidades − gastos</span></div>`;
+  $("#months").innerHTML = rows.map(r => `<tr>
+    <td>${monthLabel(r.m)}${r.m === CUR ? " · hoy" : ""}</td><td>${money(r.inc)}</td><td>${money(r.out)}</td>
+    <td class="${r.inc < r.out ? "neg" : "pos"}">${money(r.inc - r.out)}</td></tr>`).join("");
+
+  const clients = sites.filter(s => s.monthly_fee > 0 && (!s.end_month || s.end_month >= CUR));
+  $("#incomes").innerHTML = clients.length ? clients.map(s => `<div class="row">
+    <div class="main"><div class="t">${esc(s.name)}</div><div class="s">${s.client ? esc(s.client) + " · " : ""}día ${s.billing_day}</div></div>
+    ${s.start_month > CUR ? `<span class="chip">Desde ${esc(monthLabel(s.start_month))}</span>` : `<span class="chip good">Activa</span>`}
+    <span class="amt">${money(s.monthly_fee)}</span></div>`).join("") : `<div class="empty">Aún no hay mensualidades.</div>`;
+
+  $("#expenses").innerHTML = expenses.length ? expenses.map(e => `<div class="row">
+    <span class="chip">${dateLabel(e.spent_on)}</span>
+    <div class="main"><div class="t">${esc(e.name)}</div><div class="s">${[e.category, FREQ_LABEL[e.frequency], e.end_month && "hasta " + monthLabel(e.end_month), e.notes].filter(Boolean).map(esc).join(" · ")}</div></div>
+    <span class="amt">${money(e.amount)}</span>
+    <div class="acts"><button class="btn ghost sm" data-edit-exp="${e.id}">Editar</button><button class="btn danger sm" data-del-exp="${e.id}">Eliminar</button></div>
+  </div>`).join("") : `<div class="empty">Aún no anotas gastos. Usa “+ Anotar gasto”.</div>`;
+}
+
+let editingExp = null;
+const syncFreq = () => $("#expEndLbl").hidden = $("#expFreq").value === "una vez";
+function openExpense(x) {
+  editingExp = x ? x.id : null;
+  const f = $("#fExpForm");
+  $("#dExpTitle").textContent = x ? "Editar gasto" : "Anotar gasto";
+  fillForm(f, x || { spent_on: TODAY, frequency: "una vez", category: "Otro" });
+  syncFreq();
+  f.querySelector(".f-err").textContent = "";
+  $("#dExp").showModal();
+}
+$("#expFreq").onchange = syncFreq;
+$("#newExpense").onclick = () => openExpense(null);
+$("#fExpForm").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector("[type=submit]");
+  btn.disabled = true;
+  try {
+    if (editingExp) await api("PUT", "/api/expenses/" + editingExp, formData(f));
+    else await api("POST", "/api/expenses", formData(f));
+    $("#dExp").close(); toast("Gasto guardado"); await load();
+  } catch (err) { f.querySelector(".f-err").textContent = err.message; }
+  btn.disabled = false;
+};
+
 /* ---------- Pestañas ---------- */
 function showTab(name) {
   document.querySelectorAll("nav button").forEach(b => b.dataset.tab === name ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  ["resumen", "paginas", "cobros"].forEach(t => $("#tab-" + t).hidden = t !== name);
+  ["resumen", "paginas", "cobros", "dashboard"].forEach(t => $("#tab-" + t).hidden = t !== name);
   history.replaceState(null, "", "#" + name);
   scrollTo(0, 0);
 }
@@ -594,6 +719,11 @@ document.addEventListener("click", async e => {
   try {
     if (d.pay) openPay(null, { site_id: d.pay, kind: d.kind, period: d.period, amount: d.amount });
     else if (d.editSite) openSite(sites.find(s => s.id === Number(d.editSite)));
+    else if (d.editExp) openExpense(expenses.find(x => x.id === Number(d.editExp)));
+    else if (d.delExp) {
+      if (!confirm("¿Eliminar este gasto? No se puede deshacer.")) return;
+      await api("DELETE", "/api/expenses/" + d.delExp); toast("Gasto eliminado"); await load();
+    }
     else if (d.editPay) openPay(payments.find(p => p.id === Number(d.editPay)));
     else if (d.reviewAsk) {
       const site = sites.find(x => x.id === Number(d.reviewAsk));
@@ -623,7 +753,7 @@ $("#logout").onclick = async () => { await fetch("/api/logout", { method: "POST"
 /* ---------- Inicio ---------- */
 function tabFromHash() {
   const t = location.hash.slice(1);
-  if (["resumen", "paginas", "cobros"].includes(t)) showTab(t);
+  if (["resumen", "paginas", "cobros", "dashboard"].includes(t)) showTab(t);
 }
 addEventListener("hashchange", tabFromHash);
 tabFromHash();

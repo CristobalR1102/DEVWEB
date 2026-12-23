@@ -142,12 +142,13 @@ async function api(req, env, url) {
   if (!(await isAuthed(req, env))) return json({ error: "No autorizado" }, 401);
 
   if (path === "/api/data" && method === "GET") {
-    const [sites, payments, requests] = await env.DB.batch([
+    const [sites, payments, requests, expenses] = await env.DB.batch([
       env.DB.prepare("SELECT * FROM sites ORDER BY name COLLATE NOCASE"),
       env.DB.prepare("SELECT * FROM payments ORDER BY paid_on DESC, id DESC"),
       env.DB.prepare("SELECT * FROM requests ORDER BY status='listo', id DESC"),
+      env.DB.prepare("SELECT * FROM expenses ORDER BY spent_on DESC, id DESC"),
     ]);
-    return json({ sites: sites.results, payments: payments.results, requests: requests.results, review_ready: !!env.REVIEW_URL });
+    return json({ sites: sites.results, payments: payments.results, requests: requests.results, expenses: expenses.results, review_ready: !!env.REVIEW_URL });
   }
 
   let m;
@@ -170,10 +171,10 @@ async function api(req, env, url) {
     const row = await env.DB.prepare("UPDATE requests SET status=? WHERE id=? RETURNING *").bind(status, Number(m[1])).first();
     return row ? json(row) : json({ error: "No encontrado" }, 404);
   }
-  if ((m = path.match(/^\/api\/(sites|payments)(?:\/(\d+))?$/))) {
+  if ((m = path.match(/^\/api\/(sites|payments|expenses)(?:\/(\d+))?$/))) {
     const [, table, idStr] = m;
     const id = idStr ? Number(idStr) : null;
-    const clean = table === "sites" ? cleanSite : cleanPayment;
+    const clean = { sites: cleanSite, payments: cleanPayment, expenses: cleanExpense }[table];
 
     if (method === "POST" && !id) {
       const data = clean(await readBody(req));
@@ -279,6 +280,26 @@ function cleanPayment(b) {
   if (out.kind === "mensualidad") {
     if (!out.period || !MONTH.test(out.period)) return { error: "Indica el mes que se paga" };
   } else out.period = null;
+  return out;
+}
+
+const FREQUENCIES = ["una vez", "mensual", "anual"];
+function cleanExpense(b) {
+  const out = {
+    name: str(b.name, 120),
+    category: str(b.category, 60),
+    amount: int(b.amount, 1, 100_000_000),
+    frequency: FREQUENCIES.includes(b.frequency) ? b.frequency : "una vez",
+    spent_on: str(b.spent_on, 10),
+    end_month: str(b.end_month, 7),
+    notes: str(b.notes, 1000),
+  };
+  if (!out.name) return { error: "Indica en qué gastaste" };
+  if (!b.amount || out.amount === null) return { error: "Monto inválido" };
+  if (!out.spent_on || !DATE.test(out.spent_on)) return { error: "Fecha inválida" };
+  if (out.frequency === "una vez") out.end_month = null;
+  else if (out.end_month && !MONTH.test(out.end_month)) return { error: "Mes de término inválido" };
+  else if (out.end_month && out.end_month < out.spent_on.slice(0, 7)) return { error: "El término es antes del inicio" };
   return out;
 }
 
