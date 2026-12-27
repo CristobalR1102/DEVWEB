@@ -471,7 +471,7 @@ for p in PAGES:
         f.write(page(p))
     print("wrote", p["slug"])
 
-urls = [("/", "1.0")] + [(f"/{p['slug']}/", "0.8") for p in PAGES]
+urls = [("/", "1.0")] + [(f"/{p['slug']}/", "0.8") for p in PAGES] + [("/inmobiliarias/", "0.8")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u, pr in urls:
     sm += f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>\n"

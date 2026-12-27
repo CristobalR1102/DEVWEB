@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorrido 3D para inmobiliarias en Chile | DevWeb</title>
+<meta name="description" content="Tus compradores recorren el edificio en 3D desde el teléfono, eligen departamento y te escriben por WhatsApp. Prueba la demo.">
+<link rel="canonical" href="https://developweb.cl/inmobiliarias/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevWeb Cristobal">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Vende tu edificio antes de construirlo">
+<meta property="og:description" content="Recorrido 3D para inmobiliarias. Abre la demo y elige un departamento.">
+<meta property="og:url" content="https://developweb.cl/inmobiliarias/">
+<meta property="og:image" content="https://developweb.cl/assets/inmobiliarias/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pages.css">
+<style>
+main.wrap,footer .wrap{max-width:1080px}
+section>p,.faq,section>ul{max-width:760px}
+#demo{padding-top:16px;scroll-margin-top:64px}
+.visor{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--bg2)}
+.visor img,.visor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.visor .btn{position:absolute;left:24px;bottom:24px}
+.visor.vivo{aspect-ratio:auto;height:clamp(560px,calc(100vh - 84px),760px)}
+.nota{margin:12px 0 0;font-size:.9rem;color:var(--mut)}
+.pasos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.pasos img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:16px;margin-bottom:16px}
+.pasos p{margin-top:6px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.visor{aspect-ratio:4/5}.visor .btn{left:16px;right:16px;top:16px;bottom:auto}#demo{padding-top:14px}h1{font-size:clamp(1.65rem,8.4vw,2rem)}.pasos,.dos{grid-template-columns:1fr}.dos{gap:0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://developweb.cl/"},{"@type":"ListItem","position":2,"name":"Recorrido 3D para inmobiliarias","item":"https://developweb.cl/inmobiliarias/"}]},{"@type":"Service","@id":"https://developweb.cl/inmobiliarias/#service","name":"Recorrido 3D para inmobiliarias","serviceType":"Recorrido 3D de edificios","url":"https://developweb.cl/inmobiliarias/","inLanguage":"es-CL","areaServed":{"@type":"Country","name":"Chile"},"provider":{"@type":"Organization","name":"DevWeb","url":"https://developweb.cl/"}}]}</script>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="/" class="brand" aria-label="DevWeb, inicio"><img src="/assets/logo-wordmark.png" alt="DevWeb" width="116" height="30"></a>
+  <div class="links"><a href="#demo">Demo</a><a href="#proyecto">Tu proyecto</a><a class="btn" href="https://wa.me/56920331153?text=Hola%21%20Tengo%20un%20proyecto%20inmobiliario%20y%20quiero%20cotizar%20un%20recorrido%203D" target="_blank" rel="noopener">Cotizar</a></div>
+</div></nav>
+<main class="wrap">
+  <p class="crumbs"><a href="/">Inicio</a> › Inmobiliarias</p>
+  <header class="hero">
+    <h1>Vende tu edificio antes de construirlo</h1>
+    <p class="lead">Tus compradores lo recorren en 3D desde el teléfono, eligen departamento y te escriben por WhatsApp. Se abre desde un link, sin instalar nada.</p>
+  </header>
+  <section id="demo" aria-label="Demo del recorrido 3D">
+    <a class="visor" id="visor" href="https://edificio3d-demo.cristobalr1102.workers.dev/#recorrer" target="_blank" rel="noopener"><img src="/assets/inmobiliarias/noche.jpg" alt="Edificio de la demo en 3D, de noche, con los departamentos iluminados" width="1600" height="900"><span class="btn">Recorrer la demo en 3D</span></a>
+    <p class="nota">Edificio de ejemplo, con precios y disponibilidad inventados. <a href="https://edificio3d-demo.cristobalr1102.workers.dev/#recorrer" target="_blank" rel="noopener">Abrir en pantalla completa</a></p>
+  </section>
+  <section><h2>Lo que hace el comprador</h2>
+    <div class="pasos">
+      <div><img src="/assets/inmobiliarias/planta.jpg" alt="Demo en un teléfono: planta amoblada del departamento" width="780" height="1000" loading="lazy"><h3>Elige el departamento</h3><p>Ve qué está disponible, reservado o vendido, con precio y superficie. Al tocarlo se abre la planta amoblada.</p></div>
+      <div><img src="/assets/inmobiliarias/ambiente.jpg" alt="Demo en un teléfono: el estar y comedor visto de cerca" width="780" height="1000" loading="lazy"><h3>Entra a cada ambiente</h3><p>Con medidas, altura y terminaciones. También cambia entre día, atardecer y noche.</p></div>
+    </div>
+    <p>Cuando se interesa, a tu equipo de ventas le llega un WhatsApp que ya dice qué departamento quiere.</p>
+  </section>
+  <section id="proyecto"><h2>Cómo se lleva a tu proyecto</h2>
+    <div class="dos">
+      <div><h3>Lo que se adapta</h3><ul><li>La forma del edificio y sus plantas</li><li>Muebles y terminaciones</li><li>Nombre, logo y colores</li><li>Precios y estado de cada unidad</li><li>El WhatsApp de tu equipo de ventas</li></ul></div>
+      <div><h3>Lo que necesito de ti</h3><ul><li>Planos de plantas y fachadas</li><li>Especificación de terminaciones</li><li>Lista de unidades con precio y estado</li><li>Logo y colores de tu marca</li></ul></div>
+    </div>
+  </section>
+  <section><h2>Preguntas frecuentes</h2><div class="faq">
+    <details><summary>¿Cuánto cuesta?</summary><p>Depende de cuántas plantas distintas tenga el edificio y del nivel de detalle. Con los planos te preparo una cotización.</p></details>
+    <details><summary>¿Funciona en cualquier teléfono?</summary><p>Se abre en el navegador de teléfonos y computadores actuales. No hay que descargar una app.</p></details>
+    <details><summary>¿Se puede poner en la web que ya tenemos?</summary><p>Sí. Puede ir dentro de tu página o en un link aparte para enviarlo por WhatsApp e Instagram.</p></details>
+  </div></section>
+  <section class="final"><h2>Muéstrame tu edificio</h2><p>Cuéntame en qué etapa está y vemos cómo llevarlo a 3D.</p><div class="cta"><a class="btn" href="https://wa.me/56920331153?text=Hola%21%20Tengo%20un%20proyecto%20inmobiliario%20y%20quiero%20cotizar%20un%20recorrido%203D" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn ghost" href="https://ig.me/m/developweb.cl" target="_blank" rel="noopener">Instagram</a></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 DevWeb Cristobal · Hecho en Chile</span><a href="https://www.instagram.com/developweb.cl/" target="_blank" rel="noopener">Instagram ↗</a></div></footer>
+<script>
+// En pantallas grandes la demo se abre dentro de la página; en teléfonos, a pantalla completa
+document.getElementById('visor').addEventListener('click', function (e) {
+  if (!matchMedia('(min-width:900px) and (pointer:fine)').matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var caja = document.createElement('div'), f = document.createElement('iframe');
+  caja.className = 'visor vivo'; f.src = this.href; f.title = 'Demo del recorrido 3D';
+  caja.appendChild(f); this.replaceWith(caja); caja.parentNode.scrollIntoView(); f.focus();
+});
+</script>
+</body>
+</html>
