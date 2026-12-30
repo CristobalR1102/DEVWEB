@@ -19,9 +19,9 @@ EXAMPLES = {
 }
 
 PLANS = [
-    ("Web + Pedidos por WhatsApp", "$30.000", "$5.000", "Landing o menú digital, carrito que envía el pedido a tu WhatsApp y carta QR."),
-    ("Web + Panel de administración", "$40.000", "$10.000", "Todo lo anterior, más un panel para editar productos, precios y fotos tú mismo."),
-    ("Tienda con pagos online", "$50.000", "$15.000", "Todo lo anterior, más pagos online, seguimiento del pedido, panel de cocina y app instalable."),
+    ("Web + Pedidos por WhatsApp", "$50.000", "$5.000", "Landing o menú digital, carrito que envía el pedido a tu WhatsApp y carta QR."),
+    ("Web + Panel de administración", "$60.000", "$10.000", "Todo lo anterior, más un panel para editar productos, precios y fotos tú mismo."),
+    ("Tienda con pagos online", "$80.000", "$15.000", "Todo lo anterior, más pagos online, seguimiento del pedido, panel de cocina y app instalable."),
 ]
 
 PAGES = [
@@ -29,7 +29,7 @@ PAGES = [
         slug="pagina-web-para-restaurantes",
         short="Página web para restaurantes",
         title="Página web para restaurantes en Chile | DevWeb",
-        desc="Diseño páginas web para restaurantes y locales de comida en Chile: carta digital, pedidos por WhatsApp y pagos online. Desde $30.000, pagas al final.",
+        desc="Diseño páginas web para restaurantes y locales de comida en Chile: carta digital, pedidos por WhatsApp y pagos online. Desde $50.000, pagas al final.",
         h1="Página web para restaurantes y locales de comida en Chile",
         eyebrow="// Restaurantes y comida",
         lead="Tu local ya vende en el mostrador. Una buena web hace que también te encuentren en Google, vean tu carta desde el celular y te hagan el pedido sin llamar.",
@@ -50,7 +50,7 @@ PAGES = [
             ]),
         ],
         faq=[
-            ("¿Cuánto cuesta una página web para un restaurante?", "Desde $30.000 de pago inicial más una mensualidad de $5.000 que incluye hosting y soporte. Si necesitas panel de administración o pagos online, los planes suben a $40.000 y $50.000."),
+            ("¿Cuánto cuesta una página web para un restaurante?", "Desde $50.000 de pago inicial más una mensualidad de $5.000 que incluye hosting y soporte. Si necesitas panel de administración o pagos online, los planes suben a $60.000 y $80.000."),
             ("¿Puedo recibir pedidos por WhatsApp?", "Sí. Tu cliente elige productos en la web y se abre WhatsApp con el pedido ya escrito, con productos, cantidades y total. Tú solo confirmas."),
             ("¿Puedo cambiar los precios y la carta yo mismo?", "Sí, con el plan de panel de administración puedes agregar, editar o pausar productos y cambiar precios y fotos desde el celular o el computador."),
             ("¿Incluye carta QR para las mesas?", "Sí, la carta QR va incluida en los tres planes y te la entrego lista para imprimir."),
@@ -76,7 +76,7 @@ PAGES = [
                 "<ul><li><b>Se ve bien en el celular</b>: está diseñada para pantalla chica, no es una imagen que hay que ampliar con los dedos.</li><li><b>Está en tu dominio .cl</b>, con tu marca, y Google la puede encontrar.</li><li><b>Se actualiza al tiro</b>: con el plan de panel de administración cambias precios, pausas productos agotados y subes fotos tú mismo.</li><li><b>Se conecta con tus pedidos</b>: el cliente puede armar su pedido y enviártelo por WhatsApp, o pagar online si tienes tienda.</li></ul>",
             ]),
             ("Qué incluye", [
-                "<p>La carta QR va incluida en los tres planes, desde $30.000 de pago inicial y $5.000 al mes (hosting y soporte). Te entrego el código QR en alta calidad para imprimir en el tamaño que quieras. El dominio .cl se cobra aparte: $10.000 al año.</p>",
+                "<p>La carta QR va incluida en los tres planes, desde $50.000 de pago inicial y $5.000 al mes (hosting y soporte). Te entrego el código QR en alta calidad para imprimir en el tamaño que quieras. El dominio .cl se cobra aparte: $10.000 al año.</p>",
                 "{{PLANS}}",
             ]),
         ],
@@ -84,14 +84,14 @@ PAGES = [
             ("¿Mis clientes necesitan descargar una app?", "No. Escanean el QR con la cámara del celular y la carta se abre en el navegador."),
             ("¿Qué pasa si cambio mis precios o mi carta?", "El código QR sigue siendo el mismo. Con el plan de panel de administración cambias precios, productos y fotos tú mismo, sin reimprimir."),
             ("¿El QR sirve para pedir y pagar?", "Sí. La carta puede enviar el pedido a tu WhatsApp o, con el plan de pagos online, cobrar en la web con Webpay o Mercado Pago."),
-            ("¿Cuánto cuesta?", "La carta QR está incluida en los tres planes: desde $30.000 de pago inicial más $5.000 mensuales. Pagas al final, cuando tu carta está lista."),
+            ("¿Cuánto cuesta?", "La carta QR está incluida en los tres planes: desde $50.000 de pago inicial más $5.000 mensuales. Pagas al final, cuando tu carta está lista."),
         ],
     ),
     dict(
         slug="pedidos-por-whatsapp",
         short="Página web con pedidos por WhatsApp",
         title="Página web con pedidos por WhatsApp | DevWeb Chile",
-        desc="Página web con carrito que envía el pedido a tu WhatsApp ya escrito: productos, cantidades y total. Para locales de comida y negocios en Chile. Desde $30.000.",
+        desc="Página web con carrito que envía el pedido a tu WhatsApp ya escrito: productos, cantidades y total. Para locales de comida y negocios en Chile. Desde $50.000.",
         h1="Página web con pedidos por WhatsApp para tu negocio",
         eyebrow="// Pedidos por WhatsApp",
         lead="Tus clientes ya te escriben por WhatsApp. Con un carrito en tu web, el pedido te llega ordenado y completo, sin tener que preguntar qué quieren ni cuánto es.",
@@ -111,7 +111,7 @@ PAGES = [
             ]),
         ],
         faq=[
-            ("¿Tiene el mismo precio que una landing?", "Sí. El carrito a WhatsApp está incluido en el plan inicial de $30.000, con una mensualidad de $5.000 que cubre hosting y soporte."),
+            ("¿Tiene el mismo precio que una landing?", "Sí. El carrito a WhatsApp está incluido en el plan inicial de $50.000, con una mensualidad de $5.000 que cubre hosting y soporte."),
             ("¿El cliente paga en la web?", "En este plan no: el pedido llega a tu WhatsApp y coordinas el pago como ya lo haces. Si quieres cobrar en la web, existe el plan de tienda con pagos online."),
             ("¿Puedo cambiar productos y precios?", "Sí, con el plan de panel de administración editas productos, precios y fotos tú mismo."),
             ("¿Incluye carta QR?", "Sí, la carta QR viene incluida en los tres planes."),
@@ -121,7 +121,7 @@ PAGES = [
         slug="tienda-online-pagos-webpay",
         short="Tienda online con pagos online",
         title="Tienda online con Webpay y Mercado Pago | DevWeb",
-        desc="Tienda online para negocios en Chile con pagos Webpay y Mercado Pago, panel de cocina en vivo, seguimiento del pedido y app instalable. Desde $50.000.",
+        desc="Tienda online para negocios en Chile con pagos Webpay y Mercado Pago, panel de cocina en vivo, seguimiento del pedido y app instalable. Desde $80.000.",
         h1="Tienda online con pagos Webpay y Mercado Pago para negocios en Chile",
         eyebrow="// Pagos online",
         lead="Que tus clientes te compren a cualquier hora, paguen en la web y tú veas cada pedido en vivo. Un sistema completo para vender más sin depender de que alguien conteste el teléfono.",
@@ -139,7 +139,7 @@ PAGES = [
                 "<p>En <a href=\"/casos/cachapas-maracay/\">Cachapas Maracay</a> las ventas online subieron con este sistema, vendiendo directo desde su web.</p>",
             ]),
             ("Precio", [
-                "<p>$50.000 de pago inicial y $15.000 al mes, que incluye hosting y soporte. La pasarela de pago cobra su propia comisión por cada transacción. El dominio .cl va aparte ($10.000 al año). Pagas cuando tu tienda está lista.</p>",
+                "<p>$80.000 de pago inicial y $15.000 al mes, que incluye hosting y soporte. La pasarela de pago cobra su propia comisión por cada transacción. El dominio .cl va aparte ($10.000 al año). Pagas cuando tu tienda está lista.</p>",
                 "{{PLANS}}",
             ]),
         ],
@@ -172,12 +172,12 @@ PAGES = [
                 "<p>Además, el sistema soportó un día de alta demanda sin caerse, con los pedidos llegando en vivo a la cocina.</p>",
             ]),
             ("Un sistema así para tu negocio", [
-                "<p>Este sistema corresponde al plan de tienda con pagos online: $50.000 de pago inicial y $15.000 al mes con hosting y soporte. Pagas al final, cuando tu web está lista. Más detalles en <a href=\"/tienda-online-pagos-webpay/\">tienda online con pagos Webpay y Mercado Pago</a>.</p>",
+                "<p>Este sistema corresponde al plan de tienda con pagos online: $80.000 de pago inicial y $15.000 al mes con hosting y soporte. Pagas al final, cuando tu web está lista. Más detalles en <a href=\"/tienda-online-pagos-webpay/\">tienda online con pagos Webpay y Mercado Pago</a>.</p>",
                 "{{PLANS}}",
             ]),
         ],
         faq=[
-            ("¿Cuánto cuesta un sistema como el de Cachapas Maracay?", "Corresponde al plan de tienda con pagos online: $50.000 de pago inicial más $15.000 mensuales que incluyen hosting y soporte. La pasarela de pago cobra su propia comisión."),
+            ("¿Cuánto cuesta un sistema como el de Cachapas Maracay?", "Corresponde al plan de tienda con pagos online: $80.000 de pago inicial más $15.000 mensuales que incluyen hosting y soporte. La pasarela de pago cobra su propia comisión."),
             ("¿Dejo de pagar comisión a las apps de delivery?", "Los pedidos que llegan por tu propia web no pasan por esas apps, así que no pagas su comisión. Solo pagas la comisión de la pasarela de pago, que es menor."),
             ("¿Funciona con varias sucursales?", "Sí, Cachapas Maracay funciona con varias sucursales. Conversemos cómo armarlo para tu negocio."),
             ("¿Tengo que dejar las apps de delivery?", "No. Muchos negocios las mantienen y además impulsan los pedidos directos por su web, que les dejan más margen."),
@@ -218,9 +218,9 @@ PAGES = [
         faq=[
             ("¿Cuánto cobran las apps de delivery?", "La comisión base suele estar entre 20% y 30% del valor del pedido, y varía según el plan, el contrato y si el pedido es con envío o para retirar."),
             ("¿Puedo usar mi web y las apps de delivery a la vez?", "Sí. Puedes seguir en las apps para captar clientes nuevos y dirigir a tus clientes habituales a tu propia web."),
-            ("¿Cuánto cuesta una tienda online para vender directo?", "El plan de tienda con pagos online cuesta $50.000 de pago inicial más $15.000 mensuales con hosting y soporte. La pasarela de pago cobra su propia comisión. Pagas al final, cuando tu web está lista."),
+            ("¿Cuánto cuesta una tienda online para vender directo?", "El plan de tienda con pagos online cuesta $80.000 de pago inicial más $15.000 mensuales con hosting y soporte. La pasarela de pago cobra su propia comisión. Pagas al final, cuando tu web está lista."),
             ("¿Puedo cobrar el delivery en mi web?", "Sí, la web puede cobrar el envío junto con el pedido, como en La Delivería. La forma de repartir la defines tú."),
-            ("¿Y si no quiero pagos online?", "Puedes partir con pedidos por WhatsApp desde $30.000: el cliente arma su pedido en la web y te llega ya escrito, sin comisión por venta."),
+            ("¿Y si no quiero pagos online?", "Puedes partir con pedidos por WhatsApp desde $50.000: el cliente arma su pedido en la web y te llega ya escrito, sin comisión por venta."),
         ],
     ),
     dict(
@@ -253,12 +253,12 @@ PAGES = [
             ]),
             ("Errores que conviene evitar", [
                 '<ul><li>Un QR que lleva a un PDF pesado o que obliga a descargar una app.</li><li>Cambiar la dirección a la que apunta el código después de imprimir.</li><li>Dejar la carta desactualizada, con precios o productos que ya no existen.</li><li>No probar el código en distintos celulares.</li></ul>',
-                '<p>Si prefieres no hacerlo tú, puedo dejarte la carta QR lista: está incluida en todos mis planes, desde $30.000, y te entrego el código en alta calidad para imprimir. Mira cómo funciona en <a href="/carta-digital-qr/">carta digital con código QR</a>.</p>',
+                '<p>Si prefieres no hacerlo tú, puedo dejarte la carta QR lista: está incluida en todos mis planes, desde $50.000, y te entrego el código en alta calidad para imprimir. Mira cómo funciona en <a href="/carta-digital-qr/">carta digital con código QR</a>.</p>',
                 '{{PLANS}}',
             ]),
         ],
         faq=[
-            ("¿Cuánto cuesta hacer una carta QR?", "Una carta QR sencilla puede hacerse gratis con un PDF, pero se ve mal en el celular. Con una web propia, la carta QR viene incluida en mis planes, desde $30.000 de pago inicial más $5.000 al mes con hosting y soporte."),
+            ("¿Cuánto cuesta hacer una carta QR?", "Una carta QR sencilla puede hacerse gratis con un PDF, pero se ve mal en el celular. Con una web propia, la carta QR viene incluida en mis planes, desde $50.000 de pago inicial más $5.000 al mes con hosting y soporte."),
             ("¿Qué pasa si cambio mis precios?", "Si la carta vive en una página web con panel de administración, cambias precios y productos tú mismo y el QR sigue siendo el mismo."),
             ("¿Mis clientes necesitan descargar algo?", "No. Escanean el código con la cámara del celular y la carta se abre en el navegador."),
             ("¿De qué tamaño debo imprimir el QR?", "Procura que no sea muy pequeño: unos 3 x 3 cm como mínimo, con buen contraste y margen en blanco alrededor. Pruébalo siempre antes de imprimir muchas copias."),
@@ -269,7 +269,7 @@ PAGES = [
         kind="guide", article=True,
         short="Guía: cuánto cuesta una página web",
         title="¿Cuánto cuesta una página web en Chile? Guía de precios | DevWeb",
-        desc="Cuánto cuesta una página web en Chile: pago inicial, mensualidad, dominio .cl y hosting. Mis precios reales desde $30.000 y qué hace que el costo cambie.",
+        desc="Cuánto cuesta una página web en Chile: pago inicial, mensualidad, dominio .cl y hosting. Mis precios reales desde $50.000 y qué hace que el costo cambie.",
         h1="¿Cuánto cuesta una página web en Chile? Precios y qué incluye cada uno",
         eyebrow="// Guía de precios",
         lead="El precio de una página web depende de lo que necesites: no es lo mismo una landing simple que una tienda con pagos online. Aquí te explico cómo se arma el costo y cuánto cobro yo por cada tipo de web.",
@@ -277,7 +277,7 @@ PAGES = [
         examples=["vicio", "bazzi", "cachapas"],
         sections=[
             ("Respuesta corta", [
-                '<p>Mis webs parten desde <b>$30.000 de pago inicial</b> más una mensualidad de $5.000 que incluye hosting y soporte. El dominio .cl se paga aparte: $10.000 al año. Los precios están en pesos chilenos, sin boleta; con boleta de honorarios se suma el impuesto. Pagas al final, cuando tu web está lista y te gusta.</p>',
+                '<p>Mis webs parten desde <b>$50.000 de pago inicial</b> más una mensualidad de $5.000 que incluye hosting y soporte. El dominio .cl se paga aparte: $10.000 al año. Los precios están en pesos chilenos, sin boleta; con boleta de honorarios se suma el impuesto. Pagas al final, cuando tu web está lista y te gusta.</p>',
                 '{{PLANS}}',
             ]),
             ("Qué se paga cuando haces una página web", [
@@ -293,7 +293,7 @@ PAGES = [
             ]),
         ],
         faq=[
-            ("¿Cuánto cuesta la web más simple?", "Mi plan más simple, con carta digital, carrito a WhatsApp y carta QR, parte en $30.000 de pago inicial y $5.000 al mes."),
+            ("¿Cuánto cuesta la web más simple?", "Mi plan más simple, con carta digital, carrito a WhatsApp y carta QR, parte en $50.000 de pago inicial y $5.000 al mes."),
             ("¿Tengo que pagar mensualidad?", "Mis planes incluyen una mensualidad que cubre hosting y soporte para que tu web esté siempre online y segura. Es lo que mantiene tu web funcionando."),
             ("¿Cuánto cuesta el dominio .cl?", "$10.000 al año. Lo compro y lo administro por ti."),
             ("¿Cuándo pago?", "Al final, cuando tu web está lista y estás conforme. Activo tu dominio y queda operativa."),
@@ -305,7 +305,7 @@ PAGES = [
         area=["Maipú", "Santiago", "El Monte", "Viña del Mar"],
         short="Diseño de páginas web en Maipú y Santiago",
         title="Diseño de páginas web en Maipú y Santiago | DevWeb",
-        desc="Diseño páginas web a medida para negocios de Maipú, Santiago y regiones: carta digital, pedidos por WhatsApp y pagos online. Desde $30.000, pagas al final.",
+        desc="Diseño páginas web a medida para negocios de Maipú, Santiago y regiones: carta digital, pedidos por WhatsApp y pagos online. Desde $50.000, pagas al final.",
         h1="Diseño de páginas web en Maipú y Santiago para negocios locales",
         eyebrow="// Maipú · Santiago · regiones",
         lead="Hago páginas web para negocios de barrio que quieren que los encuentren en Google, mostrar su carta en el celular y recibir pedidos sin complicarse. Trabajo con negocios de Maipú, Santiago, El Monte y Viña del Mar.",
@@ -320,14 +320,14 @@ PAGES = [
                 '<ul><li><b>Tu perfil de Google conectado a tu web</b>: cuando buscan tu rubro en tu zona, Google muestra negocios con perfil y web completos.</li><li><b>Datos consistentes</b>: mismo nombre, teléfono y horario en tu web, tu perfil de Google y tus redes.</li><li><b>Botón de Google Maps y WhatsApp</b> para que lleguen y te escriban sin vueltas.</li><li><b>Reseñas</b>: pídeles a tus clientes contentos que te dejen una reseña en Google; cuentan mucho al buscar negocios cerca.</li></ul>',
             ]),
             ("Qué incluye y cuánto cuesta", [
-                '<p>Trabajo a distancia por WhatsApp e Instagram: conversamos, te muestro una propuesta de diseño, la ajustamos y recién cuando te gusta haces el pago. Desde $30.000 de pago inicial más $5.000 al mes con hosting y soporte.</p>',
+                '<p>Trabajo a distancia por WhatsApp e Instagram: conversamos, te muestro una propuesta de diseño, la ajustamos y recién cuando te gusta haces el pago. Desde $50.000 de pago inicial más $5.000 al mes con hosting y soporte.</p>',
                 '{{PLANS}}',
                 '<p>También puedes ver la guía <a href="/guias/cuanto-cuesta-una-pagina-web-en-chile/">cuánto cuesta una página web en Chile</a>.</p>',
             ]),
         ],
         faq=[
             ("¿Trabajas solo con negocios de Maipú?", "No. Trabajo con negocios de Maipú, Santiago, El Monte, Viña del Mar y de otras partes de Chile, porque todo se coordina por WhatsApp e Instagram."),
-            ("¿Cuánto cuesta una página web para mi negocio?", "Desde $30.000 de pago inicial más $5.000 mensuales con hosting y soporte. El dominio .cl va aparte: $10.000 al año."),
+            ("¿Cuánto cuesta una página web para mi negocio?", "Desde $50.000 de pago inicial más $5.000 mensuales con hosting y soporte. El dominio .cl va aparte: $10.000 al año."),
             ("¿Cuándo pago?", "Al final, cuando tu web está lista y estás conforme."),
             ("¿Puedo recibir pedidos por WhatsApp?", "Sí. Tu cliente arma el pedido en la web y se abre WhatsApp con el mensaje ya escrito."),
         ],
@@ -336,7 +336,7 @@ PAGES = [
         slug="pagina-web-para-comida-rapida-y-delivery",
         short="Página web para comida rápida y delivery",
         title="Página web para comida rápida y delivery | DevWeb",
-        desc="Página web para locales de comida rápida, street food y delivery en Chile: menú digital, pedidos por WhatsApp o pago online y panel de cocina. Desde $30.000.",
+        desc="Página web para locales de comida rápida, street food y delivery en Chile: menú digital, pedidos por WhatsApp o pago online y panel de cocina. Desde $50.000.",
         h1="Página web para locales de comida rápida, street food y delivery",
         eyebrow="// Comida rápida y delivery",
         lead="En un local de comida al paso importan la rapidez y que los pedidos lleguen bien. Una web hecha para eso muestra tu menú, recibe el pedido ordenado y se lo pasa a tu cocina sin errores.",
@@ -355,7 +355,7 @@ PAGES = [
             ]),
         ],
         faq=[
-            ("¿Cuánto cuesta una web para un local de comida rápida?", "Desde $30.000 de pago inicial más $5.000 al mes con hosting y soporte. Si quieres pago online y panel de cocina, el plan es de $50.000 más $15.000 al mes."),
+            ("¿Cuánto cuesta una web para un local de comida rápida?", "Desde $50.000 de pago inicial más $5.000 al mes con hosting y soporte. Si quieres pago online y panel de cocina, el plan es de $80.000 más $15.000 al mes."),
             ("¿Los pedidos llegan a mi cocina en vivo?", "Con el plan de tienda con pagos online, sí: aparecen en un panel de cocina y el celular te avisa cuando entra uno nuevo."),
             ("¿Puedo cambiar el menú y los precios?", "Sí, con el plan de panel de administración cambias productos, precios y fotos tú mismo."),
             ("¿Incluye carta QR?", "Sí, la carta QR viene incluida en los tres planes."),
